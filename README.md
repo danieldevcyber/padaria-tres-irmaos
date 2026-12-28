@@ -1,71 +1,52 @@
-# Padaria 3 Irmãos — protótipo de interface
+# Padaria 3 Irmãos
 
-Protótipo desktop da Fase 1, com navegação JavaFX/FXML, tema CSS e dados fictícios. Não conecta ao PostgreSQL e não grava vendas, estoque, caixa ou usuários.
+Aplicação desktop de gestão interna. Java 25, JavaFX 25.0.2, FXML, PostgreSQL 18 e migrações Flyway. A interface é editável no Scene Builder e usa o tema de `src/main/resources/css/theme.css`.
 
-## Requisitos para executar
+## Início rápido no Windows x64
 
-- JDK 25 (JavaFX 25 requer JDK 23 ou posterior).
-- Maven 3.9 ou superior; o Maven Wrapper ainda não foi incluído.
-- Desktop Windows, Linux ou macOS com suporte às dependências nativas JavaFX.
+1. Tenha um **JDK 25 x64** e Maven instalados. O projeto foi usado com Maven 3.10.3. Confira o Java do **Maven** com `mvn -v`. Se apontar para outra versão, ajuste `JAVA_HOME` para a raiz do JDK, sem o sufixo `bin`, e reinicie o terminal.
+2. No terminal da pasta do projeto, execute `mvn clean javafx:run`. A primeira compilação baixa as dependências pelo Maven Central, inclusive o pacote do PostgreSQL.
+3. A aplicação **inicia minimizada**. Clique no ícone na barra de tarefas. Aguarde a preparação inicial do banco. Na primeira vez isso pode levar alguns minutos.
+4. Em **Primeiro acesso**, o usuário é `admin`. Defina e confirme uma senha de 12 a 128 caracteres. Não há senha padrão. Guarde-a em local seguro.
+5. Em **Usuários**, crie uma conta individual com perfil OPERADOR. Ela deverá trocar a senha temporária no primeiro login. Para mudar a própria senha, use **Minha senha** no menu ou o nome da conta na barra compacta.
 
-JavaFX está fixado em `25.0.2` no `pom.xml`; esta versão é publicada no Maven Central. Para execução, use `mvn clean javafx:run`. O ambiente em que este protótipo foi preparado tinha JDK 21 e não tinha Maven, então o build não foi executado aqui.
+O banco começa com categorias, formas de pagamento, permissões e o terminal CAIXA01. Não há estoque, contas, compradores ou vendas de demonstração. Não reutilize credenciais do protótipo.
 
-## Acesso demonstrativo
+## Como registrar a primeira venda
 
-- Administrador: `admin` / `admin123`
-- Operador: `operador` / `admin123`
+- Em **Produtos → Novo produto**, cadastre código, nome, unidade, categoria e preço. Informe saldo inicial, registre uma produção no estoque ou receba mercadoria em Fornecedores. Se não houver preço ou saldo controlado suficiente, o PDV impedirá a venda.
+- Acesse **Caixa → Abrir caixa** com a conta que operará o turno. Informe o dinheiro inicial. Sair da aplicação não fecha o caixa.
+- Na **Frente de caixa**, pesquise o produto, defina a quantidade ou o peso e escolha o pagamento. Cliente é opcional. Use vírgula ou ponto decimal sem separador de milhar. Para produtos em kg, 350 g correspondem a 0,350.
+- **Dinheiro** calcula o troco. Para **Pix e cartão de crédito**, confira a confirmação real no banco ou na maquininha antes de registrar. O sistema não cobra, não transfere e não emite documento fiscal.
+- Consulte a venda em **Vendas**. Para desfazer uma venda concluída, solicite cancelamento. Um administrador revisa o pedido, confirma a devolução financeira feita fora do aplicativo e seleciona a destinação de cada item. Só mercadorias aptas devem voltar ao saldo.
+- Encerre o turno em **Caixa → Fechar caixa**. Conte somente dinheiro físico. Diferenças e fechamento por outro responsável exigem justificativa.
 
-As contas e permissões são apenas demonstração, não formam autenticação segura. O operador vê menu reduzido; a autorização efetiva deverá ser aplicada nos serviços quando a camada real for construída.
+O administrador pode ajustar preços, entradas e perdas, gerenciar funcionários e consultar as 17 prévias em **Relatórios**, incluindo a auditoria. O operador tem escopo limitado ao atendimento, produtos ativos, estoque, cadastro básico de cliente, próprio caixa e próprias vendas.
 
-## Telas incluídas
+## Onde ficam os dados
 
-1. Login.
-2. Dashboard com conteúdo por perfil.
-3. Frente de caixa com busca, carrinho, soma e confirmação simulada.
-4. Produtos com busca e acesso à seção de categorias.
-5. Estoque com saldo, mínimos e acesso a movimentações.
-6. Fornecedores e entradas demonstrativas.
-7. Histórico de vendas.
-8. Abertura e fechamento de caixa demonstrativos.
-9. Relatórios com filtro e estado de prévia.
-10. Usuários, somente na navegação de administrador.
+Por padrão, no Windows x64, o aplicativo mantém um PostgreSQL local **por conta do Windows**, em `%LOCALAPPDATA%\Padaria3Irmaos\postgres`. Não usa o diretório de compilação nem um serviço existente. O diretório contém o cluster, binários, chaves técnicas locais e logs. Não distribua essa pasta com o projeto. **Não apague os arquivos .key ou o diretório data.** Restrinja o perfil do Windows e proteja a máquina e as cópias de segurança.
 
-Categorias estão agrupadas em Produtos e movimentações em Estoque, seguindo o agrupamento do PDF. Configurações ficam fora do MVP, conforme decisão do usuário. Exportação JasperReports, formulários completos de manutenção, autorização segura, persistência, auditoria, regras fiscais e operação multiestação não fazem parte deste protótipo.
+- A execução local é exclusiva. Não abra duas instâncias sobre a mesma pasta.
+- O servidor escuta apenas em 127.0.0.1, numa porta local disponível. A conexão usa SCRAM. A aplicação usa um papel diferente do proprietário das migrações.
+- Feche a aplicação normalmente e aguarde o fim do processo Maven antes de copiar ou mover a pasta. Use backups consistentes e teste a restauração. Não confie numa cópia feita enquanto o servidor escreve dados.
+- Em caso de falha na preparação, consulte `startup.log` e `postgres.log` nessa pasta. Não reinicialize uma base existente para resolver uma falha de conexão.
+- O diretório `target` contém somente saídas de compilação e de testes. `mvn clean` não apaga os dados de operação.
 
-## Organização
+**Uso compartilhado** exige um banco central provisionado separadamente, contas técnicas com privilégios mínimos e identificação própria de terminal. Ver [modelo de operação e limites](docs/operacao-postgresql.md). Não compartilhe a pasta do cluster pela rede.
 
-```text
-src/main/java/br/com/padaria3irmaos/
-  App.java                     inicialização e troca de cenas
-  controller/                  controllers JavaFX, eventos e navegação
-  model/                       modelos de tela, perfil e sessão de demonstração
-  service/                     autenticação e dados simulados
-src/main/resources/
-  fxml/                        views FXML por tela
-  css/theme.css                tokens e estilos compartilhados
-  images/padaria-logo.png      logo fornecido, convertido de WebP para PNG
-docs/                          decisões e passagem de fase
-```
+## Verificar a implementação
 
-Os controllers não consultam banco de dados. `DemoData` abastece as tabelas; os serviços reais, repositórios, autenticação e persistência pertencem às próximas fases. Não há módulo JDBC, driver PostgreSQL, Jaspersoft Studio ou dependência JasperReports nesta fase.
+- `mvn test` executa os testes de negócio e, em Windows x64, cria um cluster PostgreSQL temporário isolado para os testes de integração.
+- `mvn test "-Dtest=DesktopTest" "-Dpadaria.uiTest=true"` executa o teste opcional de interface com uma janela JavaFX e um segundo banco descartável. Requer sessão gráfica.
+- O diretório de teste é separado do banco local e não usa as credenciais reais.
 
-## Componentes e decisões de interface
+## Estrutura
 
-- Menu lateral e cabeçalho de perfil comuns no workspace.
-- Tabelas JavaFX para catálogo, estoque, vendas, fornecedores e usuários.
-- Campos de busca e filtros, cartões de resumo, badges de situação e mensagens de feedback.
-- Paleta derivada do logo com marrom escuro `#66281D`, terracota `#C96332`, dourado `#F7B941` e creme `#F4E5C1`, sobre fundo neutro.
-- Layouts em containers JavaFX redimensionáveis, sem posicionamento absoluto; janela mínima de 1080 × 700.
-- As ações e os totais são simulados. Venda por peso aparece identificada por unidade, mas não há precisão de balança nem política de arredondamento implementada.
+- `src/main/resources/db/migration` — tabelas, integridade, cadastros iniciais, privilégios e visões de relatório.
+- `src/main/java/br/com/padaria3irmaos/infra` — inicialização local, JDBC e transações.
+- `model`, `repository`, `service` — regras, dados, autorização e operações transacionais.
+- `controller`, `src/main/resources/fxml`, `css` — interface e fluxos.
+- `src/test/java` — verificações automatizadas.
 
-## Próximos passos de UX
-
-- Instalar JDK 25 e Maven, abrir o projeto no IDE e validar o protótipo em máquina com interface gráfica.
-- Refinar tamanhos para as resoluções de hardware aprovadas e contrastes em telas reais.
-- Completar formulários, filtros funcionais, atalhos de teclado e estados de carregamento/erro.
-- Validar com operador e administrador e registrar evidências de usabilidade.
-- Só depois integrar regras de negócio e banco, conforme autorização das fases.
-
-## Licenças e dependências
-
-OpenJFX está sob GPLv2 com Classpath Exception. Avalie a distribuição e as licenças do JDK/distribuidor antes de publicar ou usar comercialmente. A versão exata do Jaspersoft Studio/JasperReports será escolhida quando a integração de relatórios entrar no escopo.
+O [registro da fase 1](docs/decisoes-fase-1.md) descreve o antigo protótipo. A entrega atual é um MVP em validação. Pagamentos integrados, emissão fiscal, balança, impressão e exportações JasperReports continuam fora desta etapa.

@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
-<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.SuppliersController" spacing="18" styleClass="page-root">
-    <HBox alignment="CENTER_LEFT"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Fornecedores" styleClass="page-title"/><Label text="Contatos e entradas de mercadorias" styleClass="secondary-text"/></VBox><Button fx:id="newSupplierButton" text="＋  Novo fornecedor" onAction="#newSupplier" styleClass="secondary-button"/><Button fx:id="newEntryButton" text="Registrar entrada" onAction="#newEntry" styleClass="primary-button"/></HBox>
-    <HBox spacing="10" styleClass="toolbar"><TextField promptText="Buscar fornecedor" HBox.hgrow="ALWAYS"/><ComboBox promptText="Todas as categorias" prefWidth="190"/></HBox>
-    <VBox spacing="12" styleClass="panel" VBox.vgrow="ALWAYS"><Label text="Lista de fornecedores" styleClass="section-title"/><TableView fx:id="supplierTable" styleClass="data-table" VBox.vgrow="ALWAYS"/><Label fx:id="feedbackLabel" styleClass="helper-text"/></VBox>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.padaria3irmaos.controller.PeopleController" spacing="16" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Fornecedores" styleClass="page-title"/>
+            <Label text="Cadastros e recebimento de mercadorias" styleClass="secondary-text" wrapText="true"/>
+        </VBox>
+        <Button fx:id="receive" text="Entrada de mercadorias" onAction="#receive" styleClass="secondary-button"/><Button text="Novo fornecedor" onAction="#create" styleClass="primary-button"/>
+    </HBox>
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+        <TextField fx:id="search" HBox.hgrow="ALWAYS" promptText="Nome, código ou CPF/CNPJ" onAction="#reload"/>
+        <Button text="Buscar" onAction="#reload" styleClass="secondary-button"/>
+        <Button fx:id="edit" text="Editar" onAction="#edit" styleClass="secondary-button"/>
+    </HBox>
+    <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
+        <TableView fx:id="people" minHeight="160" styleClass="data-table" VBox.vgrow="ALWAYS"/>
+    </VBox>
+    <Label fx:id="feedbackLabel" wrapText="true" styleClass="helper-text"/>
 </VBox>

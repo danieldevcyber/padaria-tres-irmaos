@@ -1,7 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
-<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.CashController" spacing="18" styleClass="page-root">
-    <HBox alignment="CENTER_LEFT"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Caixa" styleClass="page-title"/><Label text="Abertura, movimentações e fechamento do turno" styleClass="secondary-text"/></VBox><Label fx:id="stateLabel" text="Fechado" styleClass="status-pill status-muted"/></HBox>
-    <HBox spacing="14"><VBox spacing="10" styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="ABERTURA" styleClass="metric-label"/><Label text="R$ 150,00" styleClass="metric-value"/><Label text="Valor inicial informado" styleClass="secondary-text"/></VBox><VBox spacing="10" styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="VENDAS EM DINHEIRO" styleClass="metric-label"/><Label text="R$ 286,50" styleClass="metric-value"/><Label text="No turno atual" styleClass="secondary-text"/></VBox><VBox spacing="10" styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="TOTAL ESPERADO" styleClass="metric-label"/><Label text="R$ 436,50" styleClass="metric-value"/><Label text="Valor demonstrativo" styleClass="secondary-text"/></VBox></HBox>
-    <VBox spacing="14" styleClass="panel" VBox.vgrow="ALWAYS"><Label text="Resumo do caixa" styleClass="section-title"/><HBox styleClass="summary-row"><Label text="Pix" HBox.hgrow="ALWAYS"/><Label text="R$ 512,00"/></HBox><HBox styleClass="summary-row"><Label text="Cartão" HBox.hgrow="ALWAYS"/><Label text="R$ 338,90"/></HBox><HBox styleClass="summary-row"><Label text="Dinheiro" HBox.hgrow="ALWAYS"/><Label text="R$ 286,50"/></HBox><Region VBox.vgrow="ALWAYS"/><HBox spacing="10"><Button text="Registrar suprimento / sangria" onAction="#movement" styleClass="secondary-button"/><Button text="Abrir caixa" onAction="#openCash" styleClass="secondary-button"/><Button text="Fechar caixa" onAction="#closeCash" styleClass="primary-button"/></HBox><Label fx:id="feedbackLabel" styleClass="helper-text"/></VBox>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.padaria3irmaos.controller.CashController" spacing="16" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Caixa" styleClass="page-title"/>
+            <Label text="Abertura, movimentações e fechamento do turno" styleClass="secondary-text" wrapText="true"/>
+        </VBox>
+        <Label fx:id="state" text="Consultando" styleClass="demo-badge"/><Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
+    </HBox>
+    <HBox spacing="12">
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+            <Label text="ABERTURA" styleClass="metric-label"/><Label fx:id="initial" text="—" styleClass="metric-value"/>
+        </VBox>
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+            <Label text="GAVETA ESPERADA" styleClass="metric-label"/><Label fx:id="expected" text="—" styleClass="metric-value"/>
+        </VBox>
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+            <Label text="PIX E CRÉDITO" styleClass="metric-label"/><Label fx:id="electronic" text="—" styleClass="metric-value"/>
+        </VBox>
+    </HBox>
+    <VBox spacing="6" styleClass="panel" VBox.vgrow="ALWAYS">
+        <Label fx:id="owner" text="Resumo do turno" styleClass="section-title"/>
+        <HBox styleClass="summary-row"><Label text="Dinheiro líquido das vendas"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="cash" text="—"/></HBox>
+        <HBox styleClass="summary-row"><Label text="Pix"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="pix" text="—"/></HBox>
+        <HBox styleClass="summary-row"><Label text="Cartão de crédito"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="credit" text="—"/></HBox>
+        <HBox styleClass="summary-row"><Label text="Suprimentos"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="supply" text="—"/></HBox>
+        <HBox styleClass="summary-row"><Label text="Sangrias"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="withdraw" text="—"/></HBox>
+        <Region VBox.vgrow="ALWAYS"/>
+        <FlowPane hgap="10" vgap="8" alignment="CENTER_RIGHT">
+            <Button fx:id="movement" text="Suprimento ou sangria" onAction="#movement" styleClass="secondary-button"/>
+            <Button fx:id="open" text="Abrir caixa" onAction="#openCash" styleClass="primary-button"/>
+            <Button fx:id="close" text="Fechar caixa" onAction="#closeCash" styleClass="primary-button"/>
+        </FlowPane>
+    </VBox>
+    <Label fx:id="feedbackLabel" wrapText="true" styleClass="helper-text"/>
 </VBox>

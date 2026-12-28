@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
-<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.ProductsController" spacing="18" styleClass="page-root">
-    <HBox alignment="CENTER_LEFT"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Produtos" styleClass="page-title"/><Label text="Cadastre e consulte o catálogo da padaria" styleClass="secondary-text"/></VBox><Button fx:id="newProductButton" text="＋  Novo produto" onAction="#addProduct" styleClass="primary-button"/></HBox>
-    <HBox spacing="10" styleClass="toolbar"><TextField fx:id="searchField" promptText="Buscar por nome, código ou categoria" HBox.hgrow="ALWAYS"/><ComboBox fx:id="categoryFilter" promptText="Todas as categorias" prefWidth="190"/><Button text="Categorias" onAction="#showCategories" styleClass="secondary-button"/></HBox>
-    <VBox spacing="12" styleClass="panel" VBox.vgrow="ALWAYS"><HBox alignment="CENTER_LEFT"><Label text="Catálogo" styleClass="section-title" HBox.hgrow="ALWAYS"/><Label text="6 produtos" styleClass="secondary-text"/></HBox><TableView fx:id="productTable" styleClass="data-table" VBox.vgrow="ALWAYS"/><Label fx:id="feedbackLabel" styleClass="helper-text"/></VBox>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.padaria3irmaos.controller.ProductsController" spacing="16" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Produtos" styleClass="page-title"/>
+            <Label text="Catálogo, categorias e preços" styleClass="secondary-text" wrapText="true"/>
+        </VBox>
+        <Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
+        <Button fx:id="newProductButton" text="＋  Novo produto" onAction="#addProduct" styleClass="primary-button"/>
+    </HBox>
+    <HBox spacing="10" styleClass="toolbar">
+        <TextField fx:id="searchField" promptText="Nome, código ou categoria" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="categoryFilter" prefWidth="185" promptText="Todas as categorias"/>
+        <Button fx:id="categories" text="Categorias" onAction="#showCategories" styleClass="secondary-button"/>
+    </HBox>
+    <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label fx:id="count" text="Catálogo" styleClass="section-title" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="edit" text="Editar produto" onAction="#editProduct" styleClass="secondary-button"/>
+            <Button fx:id="priceButton" text="Alterar preço" onAction="#priceChange" styleClass="secondary-button"/>
+        </HBox>
+        <TableView fx:id="productTable" styleClass="data-table" minHeight="140" VBox.vgrow="ALWAYS"/>
+    </VBox>
+    <Label fx:id="feedbackLabel" wrapText="true" styleClass="helper-text"/>
 </VBox>

@@ -1,7 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
-<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.StockController" spacing="18" styleClass="page-root">
-    <HBox alignment="CENTER_LEFT"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Estoque" styleClass="page-title"/><Label text="Saldo atual e itens que precisam de reposição" styleClass="secondary-text"/></VBox><Button fx:id="movementButton" text="＋  Registrar movimentação" onAction="#registerMovement" styleClass="primary-button"/></HBox>
-    <HBox spacing="12"><VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="ITENS CADASTRADOS" styleClass="metric-label"/><Label text="6" styleClass="metric-value"/></VBox><VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="ABAIXO DO MÍNIMO" styleClass="metric-label"/><Label text="1" styleClass="metric-value warning-text"/></VBox><VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="MOVIMENTOS HOJE" styleClass="metric-label"/><Label text="12" styleClass="metric-value"/></VBox></HBox>
-    <VBox spacing="12" styleClass="panel" VBox.vgrow="ALWAYS"><HBox alignment="CENTER_LEFT"><Label text="Posição de estoque" styleClass="section-title" HBox.hgrow="ALWAYS"/><Button text="Ver movimentações" onAction="#registerMovement" styleClass="secondary-button"/></HBox><TableView fx:id="stockTable" styleClass="data-table" VBox.vgrow="ALWAYS"/><Label fx:id="feedbackLabel" styleClass="helper-text"/></VBox>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.padaria3irmaos.controller.StockController" spacing="16" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Estoque" styleClass="page-title"/>
+            <Label text="Saldos e níveis mínimos" styleClass="secondary-text" wrapText="true"/>
+        </VBox>
+        <Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
+        <Button fx:id="movementButton" text="Registrar movimento" onAction="#registerMovement" styleClass="primary-button"/>
+    </HBox>
+    <HBox spacing="12">
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+            <Label text="PRODUTOS CONTROLADOS" styleClass="metric-label"/><Label fx:id="count" text="—" styleClass="metric-value"/>
+        </VBox>
+        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+            <Label text="NO MÍNIMO OU ABAIXO" styleClass="metric-label"/><Label fx:id="low" text="—" styleClass="metric-value"/>
+        </VBox>
+    </HBox>
+    <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <TextField fx:id="filter" promptText="Produto ou código" HBox.hgrow="ALWAYS"/>
+            <CheckBox fx:id="onlyLow" text="Somente reposição"/>
+        </HBox>
+        <TableView fx:id="stockTable" styleClass="data-table" minHeight="140" VBox.vgrow="ALWAYS"/>
+    </VBox>
+    <Label fx:id="feedbackLabel" wrapText="true" styleClass="helper-text"/>
 </VBox>

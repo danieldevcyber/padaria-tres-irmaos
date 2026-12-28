@@ -1,90 +1,92 @@
 package br.com.padaria3irmaos.controller;
 
 import br.com.padaria3irmaos.App;
-import br.com.padaria3irmaos.model.Session;
+import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.StackPane;
-
+import javafx.scene.control.*;
+import javafx.scene.input.*;
+import javafx.scene.layout.*;
 import java.io.IOException;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
+import static br.com.padaria3irmaos.model.DomainException.require;
 
 public final class WorkspaceController {
+    @FXML private BorderPane workspace;
+    @FXML private VBox sidebar,navigation;
+    @FXML private HBox topBar;
+    @FXML private ScrollPane viewport;
+    @FXML private MenuButton menu;
+    @FXML private Button compactUser;
     @FXML private StackPane contentHost;
-    @FXML private Label userLabel;
-    @FXML private Label roleLabel;
-    @FXML private Button usersNav;
-    @FXML private Button dashboardNav;
-    @FXML private Button posNav, productsNav, stockNav, suppliersNav, salesNav, cashNav, reportsNav;
-    private final Map<String, Button> navigation = new LinkedHashMap<>();
-    private String currentRoute = "dashboard";
+    @FXML private Label userLabel,roleLabel;
+    private final Map<String,Button> routes=new LinkedHashMap<>();
+    private Object controller;
 
     @FXML private void initialize() {
-        userLabel.setText(Session.userName());
-        roleLabel.setText(Session.isAdmin() ? "ADMINISTRADOR" : "OPERADOR");
-        usersNav.setVisible(Session.isAdmin());
-        usersNav.setManaged(Session.isAdmin());
-        reportsNav.setVisible(Session.isAdmin());
-        reportsNav.setManaged(Session.isAdmin());
-        navigation.put("dashboard", dashboardNav);
-        navigation.put("pos", posNav);
-        navigation.put("products", productsNav);
-        navigation.put("stock", stockNav);
-        navigation.put("suppliers", suppliersNav);
-        navigation.put("sales", salesNav);
-        navigation.put("cash", cashNav);
-        navigation.put("reports", reportsNav);
-        navigation.put("users", usersNav);
-        contentHost.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
-            if (currentRoute.equals("pos") && event.isControlDown() && event.getCode() == KeyCode.F) {
-                Node search = contentHost.lookup("#searchField");
-                if (search != null) search.requestFocus();
-                event.consume();
+        var user=App.account();
+        userLabel.setText(user.name());
+        compactUser.setText(user.name()+" · Senha");
+        roleLabel.setText(user.role().name());
+        var compact=workspace.widthProperty().lessThan(1000).or(workspace.heightProperty().lessThan(680));
+        sidebar.visibleProperty().bind(compact.not());
+        sidebar.managedProperty().bind(sidebar.visibleProperty());
+        topBar.visibleProperty().bind(compact);
+        topBar.managedProperty().bind(compact);
+        for (Node n:navigation.getChildren()) {
+            if(!(n instanceof Button button)) continue;
+            String route=(String)button.getUserData();
+            if (!user.admin() && Set.of("suppliers","users","reports").contains(route)) {
+                Ui.visible(button,false);
+                continue;
             }
+            routes.put(route,button);
+            button.setOnAction(event->open(route));
+            MenuItem item=new MenuItem(button.getText());
+            item.setOnAction(event->open(route));
+            menu.getItems().add(item);
+        }
+        contentHost.widthProperty().addListener((obs,old,width)->
+                contentHost.pseudoClassStateChanged(PseudoClass.getPseudoClass("narrow"),width.doubleValue()<900));
+        contentHost.addEventFilter(KeyEvent.KEY_PRESSED,event->{
+            if(controller instanceof PosController pos) pos.shortcut(event);
         });
         open("dashboard");
     }
 
-    @FXML private void showDashboard() { open("dashboard"); }
-    @FXML private void showPos() { open("pos"); }
-    @FXML private void showProducts() { open("products"); }
-    @FXML private void showStock() { open("stock"); }
-    @FXML private void showSuppliers() { open("suppliers"); }
-    @FXML private void showSales() { open("sales"); }
-    @FXML private void showCash() { open("cash"); }
-    @FXML private void showReports() { open("reports"); }
-    @FXML private void showUsers() { if (Session.isAdmin()) open("users"); }
-    @FXML private void signOut() { try { App.showLogin(); } catch (IOException ignored) { } }
-
+    private boolean mayLeave() {
+        return !(controller instanceof PosController pos) || pos.mayLeave();
+    }
     private void open(String route) {
-        currentRoute = route;
-        String file = switch (route) {
-            case "pos" -> "pos.fxml"; case "products" -> "products.fxml"; case "stock" -> "stock.fxml";
-            case "suppliers" -> "suppliers.fxml"; case "sales" -> "sales.fxml"; case "cash" -> "cash.fxml";
-            case "reports" -> "reports.fxml"; case "users" -> "users.fxml"; default -> "dashboard.fxml";
-        };
+        if(!routes.containsKey(route) || !mayLeave())return;
         try {
-            Node view = new FXMLLoader(App.class.getResource("/fxml/" + file)).load();
+            FXMLLoader loader=new FXMLLoader(App.class.getResource("/fxml/"+route+".fxml"));
+            Node view=loader.load();
+            controller=loader.getController();
             contentHost.getChildren().setAll(view);
-            if (route.equals("dashboard")) {
-                Node posShortcut = view.lookup("#quickPos");
-                Node stockShortcut = view.lookup("#quickStock");
-                Node cashShortcut = view.lookup("#quickCash");
-                if (posShortcut instanceof Button button) button.setOnAction(event -> open("pos"));
-                if (stockShortcut instanceof Button button) button.setOnAction(event -> open("stock"));
-                if (cashShortcut instanceof Button button) button.setOnAction(event -> open("cash"));
-            }
-            navigation.forEach((key, button) -> { if (button != null) button.getStyleClass().remove("nav-active"); });
-            Button selected = navigation.get(route);
-            if (selected != null && !selected.getStyleClass().contains("nav-active")) selected.getStyleClass().add("nav-active");
-        } catch (IOException exception) {
-            contentHost.getChildren().setAll(new Label("Não foi possível abrir esta tela."));
+            viewport.setVvalue(0);viewport.setHvalue(0);
+            if(controller instanceof DashboardController dashboard)dashboard.navigate(this::open);
+            routes.forEach((key,button)->button.getStyleClass().remove("nav-active"));
+            routes.get(route).getStyleClass().add("nav-active");
+        } catch(IOException exception) {
+            exception.printStackTrace();
+            Ui.error("Não foi possível carregar a tela "+routes.get(route).getText()+".");
         }
+    }
+    @FXML private void signOut() { if(mayLeave())App.signOut(); }
+    @FXML private void changePassword() {
+        PasswordField old=new PasswordField(),next=new PasswordField(),repeat=new PasswordField();
+        new Ui.Form("Alterar minha senha","Salvar senha")
+                .hint("Use de 12 a 128 caracteres.")
+                .add("Senha atual",old).add("Nova senha",next).add("Confirme",repeat)
+                .show(()->{
+                    String current=old.getText(),value=next.getText();
+                    require(value.equals(repeat.getText()),"As senhas não coincidem.");
+                    return ()->App.services().auth.changePassword(App.token(),current,value);
+                },()->{
+                    Alert alert=new Alert(Alert.AlertType.INFORMATION,"Senha alterada com sucesso.",ButtonType.OK);
+                    alert.initOwner(App.window());alert.show();
+                });
     }
 }

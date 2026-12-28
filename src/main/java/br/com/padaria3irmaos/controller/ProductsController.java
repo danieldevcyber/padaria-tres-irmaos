@@ -1,273 +1,121 @@
 package br.com.padaria3irmaos.controller;
 
-import br.com.padaria3irmaos.model.Product;
-import br.com.padaria3irmaos.model.Session;
-import br.com.padaria3irmaos.service.DemoData;
-import javafx.collections.transformation.FilteredList;
+import br.com.padaria3irmaos.App;
+import br.com.padaria3irmaos.model.Item;
+import br.com.padaria3irmaos.service.CatalogService.*;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.GridPane;
-
 import java.math.BigDecimal;
+import java.util.*;
+import static br.com.padaria3irmaos.model.Values.*;
+import static br.com.padaria3irmaos.model.DomainException.require;
 
 public final class ProductsController {
+    @FXML private TableView<Item> productTable;
+    @FXML private TextField searchField;
+    @FXML private ComboBox<String> categoryFilter;
+    @FXML private Button categories,newProductButton,edit,priceButton;
+    @FXML private Label count,feedbackLabel;
+    private Catalog catalog=new Catalog(List.of(),List.of());
 
-    @FXML
-    private TableView<Product> productTable;
-
-    @FXML
-    private TextField searchField;
-
-    @FXML
-    private ComboBox<String> categoryFilter;
-
-    @FXML
-    private Button newProductButton;
-
-    @FXML
-    private Label feedbackLabel;
-
-    @FXML
-    private void initialize() {
-        productTable.setItems(DemoData.products());
-
-        bind("code", "Código");
-        bind("name", "Produto");
-        bind("category", "Categoria");
-        bind("unit", "Unidade");
-        bind("price", "Preço");
-        bind("stock", "Saldo");
-        bind("status", "Status");
-
-        categoryFilter.getItems().setAll("Todas as categorias");
-        categoryFilter.getItems().addAll(DemoData.categories());
-        categoryFilter.setValue("Todas as categorias");
-
-        boolean isAdmin = Session.isAdmin();
-        newProductButton.setVisible(isAdmin);
-        newProductButton.setManaged(isAdmin);
-
-        FilteredList<Product> filteredProducts =
-                new FilteredList<>(DemoData.products(), product -> true);
-
-        searchField.textProperty().addListener(
-                (observable, previousValue, currentValue) ->
-                        applyFilter(filteredProducts)
-        );
-
-        categoryFilter.valueProperty().addListener(
-                (observable, previousValue, currentValue) ->
-                        applyFilter(filteredProducts)
-        );
-
-        productTable.setItems(filteredProducts);
+    @FXML private void initialize() {
+        Ui.admin(categories,newProductButton,edit,priceButton);
+        Ui.selected(productTable,edit,priceButton);
+        Ui.column(productTable,"Código",89,Item::code);
+        Ui.column(productTable,"Produto",184,Item::name);
+        Ui.column(productTable,"Categoria",122,Item::category);
+        Ui.column(productTable,"Un.",65,Item::unit);
+        Ui.column(productTable,"Preço",98,p->price(p.price()));
+        Ui.column(productTable,"Saldo",83,p->number(p.balance()));
+        Ui.column(productTable,"Situação",116,Item::status);
+        searchField.textProperty().addListener(o->filter());
+        categoryFilter.valueProperty().addListener(o->filter());
+        reload();
     }
-
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private void bind(String property, String title) {
-        TableColumn column = new TableColumn(title);
-        column.setCellValueFactory(new PropertyValueFactory<>(property));
-        productTable.getColumns().add(column);
-    }
-
-    @FXML
-    private void addProduct() {
-        Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.setTitle("Novo produto");
-        dialog.setHeaderText(
-                "Adicionar produto ao catálogo demonstrativo"
-        );
-
-        ButtonType saveButton =
-                new ButtonType("Salvar", ButtonBar.ButtonData.OK_DONE);
-
-        dialog.getDialogPane()
-                .getButtonTypes()
-                .addAll(saveButton, ButtonType.CANCEL);
-
-        TextField nameField = new TextField();
-        nameField.setPromptText("Ex.: Pão integral");
-
-        ComboBox<String> categoryCombo = new ComboBox<>();
-        categoryCombo.getItems().setAll(DemoData.categories());
-        categoryCombo.setEditable(true);
-
-        if (!DemoData.categories().isEmpty()) {
-            categoryCombo.setValue(DemoData.categories().get(0));
-        }
-
-        ComboBox<String> unitCombo = new ComboBox<>();
-        unitCombo.getItems().setAll("un", "kg");
-        unitCombo.setValue("un");
-
-        TextField priceField = new TextField();
-        priceField.setPromptText("0,00");
-
-        TextField stockField = new TextField("0");
-        TextField minimumField = new TextField("0");
-
-        GridPane form = new GridPane();
-        form.setHgap(12);
-        form.setVgap(10);
-        form.setPadding(new Insets(8));
-
-        form.addRow(0, new Label("Nome"), nameField);
-        form.addRow(1, new Label("Categoria"), categoryCombo);
-        form.addRow(2, new Label("Unidade"), unitCombo);
-        form.addRow(3, new Label("Preço (R$)"), priceField);
-        form.addRow(4, new Label("Saldo inicial"), stockField);
-        form.addRow(5, new Label("Estoque mínimo"), minimumField);
-
-        dialog.getDialogPane().setContent(form);
-
-        dialog.showAndWait()
-                .filter(saveButton::equals)
-                .ifPresent(button -> saveProduct(
-                        nameField,
-                        categoryCombo,
-                        unitCombo,
-                        priceField,
-                        stockField,
-                        minimumField
-                ));
-    }
-
-    private void saveProduct(
-            TextField nameField,
-            ComboBox<String> categoryCombo,
-            ComboBox<String> unitCombo,
-            TextField priceField,
-            TextField stockField,
-            TextField minimumField
-    ) {
-        try {
-            String cleanPrice =
-                    priceField.getText().trim().replace(',', '.');
-
-            Product product = new Product(
-                    "P" + String.format(
-                            "%03d",
-                            DemoData.products().size() + 1
-                    ),
-                    nameField.getText().trim(),
-                    categoryCombo.getValue().trim(),
-                    unitCombo.getValue(),
-                    new BigDecimal(cleanPrice),
-                    Integer.parseInt(stockField.getText().trim()),
-                    Integer.parseInt(minimumField.getText().trim()),
-                    "Ativo"
-            );
-
-            if (product.name().isBlank()
-                    || product.category().isBlank()
-                    || product.price().signum() < 0
-                    || product.stock() < 0
-                    || product.minimum() < 0) {
-                throw new IllegalArgumentException();
-            }
-
-            DemoData.products().add(product);
-            feedbackLabel.setText(
-                    "Produto adicionado aos dados desta sessão."
-            );
-
-        } catch (RuntimeException exception) {
-            new Alert(
-                    Alert.AlertType.ERROR,
-                    "Informe nome, categoria, preço e quantidades válidas.",
-                    ButtonType.OK
-            ).showAndWait();
-        }
-    }
-
-    @FXML
-    private void showCategories() {
-        Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.setTitle("Categorias");
-        dialog.setHeaderText("Categorias de produtos");
-
-        ButtonType addButton =
-                new ButtonType("Adicionar", ButtonBar.ButtonData.OK_DONE);
-
-        dialog.getDialogPane()
-                .getButtonTypes()
-                .addAll(addButton, ButtonType.CLOSE);
-
-        ListView<String> categoryList =
-                new ListView<>(DemoData.categories());
-        categoryList.setPrefHeight(190);
-
-        TextField nameField = new TextField();
-        nameField.setPromptText("Nome da nova categoria");
-
-        javafx.scene.layout.VBox content =
-                new javafx.scene.layout.VBox(
-                        10,
-                        categoryList,
-                        nameField
-                );
-        content.setPadding(new Insets(8));
-
-        dialog.getDialogPane().setContent(content);
-
-        dialog.showAndWait()
-                .filter(addButton::equals)
-                .ifPresent(button -> {
-                    String categoryName = nameField.getText().trim();
-
-                    boolean alreadyExists =
-                            DemoData.categories()
-                                    .stream()
-                                    .anyMatch(existing ->
-                                            existing.equalsIgnoreCase(
-                                                    categoryName
-                                            )
-                                    );
-
-                    if (categoryName.isBlank()) {
-                        feedbackLabel.setText(
-                                "Digite o nome da categoria."
-                        );
-                    } else if (alreadyExists) {
-                        feedbackLabel.setText(
-                                "Essa categoria já existe."
-                        );
-                    } else {
-                        DemoData.categories().add(categoryName);
-                        categoryFilter.getItems().add(categoryName);
-                        feedbackLabel.setText(
-                                "Categoria adicionada aos dados desta sessão."
-                        );
-                    }
-                });
-    }
-
-    private void applyFilter(FilteredList<Product> filteredProducts) {
-        String searchText = searchField.getText() == null
-                ? ""
-                : searchField.getText().trim().toLowerCase();
-
-        String selectedCategory = categoryFilter.getValue();
-
-        filteredProducts.setPredicate(product -> {
-            boolean matchesSearch =
-                    searchText.isBlank()
-                            || (product.name()
-                            + product.code()
-                            + product.category())
-                            .toLowerCase()
-                            .contains(searchText);
-
-            boolean matchesCategory =
-                    selectedCategory == null
-                            || selectedCategory.equals(
-                            "Todas as categorias"
-                    )
-                            || product.category().equals(selectedCategory);
-
-            return matchesSearch && matchesCategory;
+    @FXML private void reload() {
+        Ui.load(()->App.services().catalog.list(App.token()),data->{
+            catalog=data;
+            var selected=categoryFilter.getValue();
+            categoryFilter.getItems().setAll("Todas as categorias");
+            categoryFilter.getItems().addAll(catalog.categories().stream().filter(Category::active).map(Category::name).toList());
+            if(selected!=null && categoryFilter.getItems().contains(selected))categoryFilter.setValue(selected);
+            else categoryFilter.getSelectionModel().selectFirst();
+            filter();
         });
     }
+    private void filter() {
+        var category=categoryFilter.getValue();
+        var rows=catalog.items().stream().filter(p->p.matches(searchField.getText())
+                && (categoryFilter.getSelectionModel().getSelectedIndex()<=0 || p.category().equals(category))).toList();
+        productTable.getItems().setAll(rows);
+        count.setText("Catálogo · "+rows.size());
+    }
+    @FXML private void showCategories() {
+        Category create=new Category(0,"＋ Nova categoria",true,0);
+        var options=new ArrayList<>(catalog.categories());
+        options.addFirst(create);
+        var choice=Ui.combo(options,create);
+        var name=Ui.field("");
+        var active=Ui.check("Ativa",true);
+        active.setDisable(true);
+        choice.valueProperty().addListener((o,b,c)->{
+            name.setText(c==create?"":c.name());active.setSelected(c.active());active.setDisable(c==create);
+        });
+        new Ui.Form("Categorias","Salvar").add("Cadastro",choice).add("Nome",name).add("Situação",active)
+            .show(()->{
+                var current=choice.getValue()==create?null:choice.getValue();
+                String title=name.getText();boolean enabled=active.isSelected();
+                return ()->App.services().catalog.category(App.token(),current,title,enabled);
+            },()->done("Categoria salva."));
+    }
+    @FXML private void addProduct() { form(null); }
+    @FXML private void editProduct() { form(productTable.getSelectionModel().getSelectedItem()); }
+    private void form(Item item) {
+        boolean create=item==null;
+        var options=catalog.categories().stream().filter(Category::active).toList();
+        if(options.isEmpty()){ Ui.error("Cadastre uma categoria ativa primeiro.");return; }
+        var code=Ui.field(create?"":item.code());
+        var barcode=Ui.field(create?"":item.barcode());
+        var name=Ui.field(create?"":item.name());
+        var group=Ui.combo(options,create?options.getFirst():options.stream()
+                .filter(c->c.id()==item.categoryId()).findFirst().orElse(null));
+        var unit=Ui.combo(List.of("UN","KG","L"),create?"UN":item.unit());
+        var origin=Ui.combo(List.of("Produção própria","Revenda"),create||item.origin().equals("PRODUCAO")?"Produção própria":"Revenda");
+        var tracked=Ui.check("Controlar estoque",create||item.tracked());
+        tracked.setDisable(!create);
+        var minimum=Ui.field(create?"0":number(item.minimum()));
+        var initial=Ui.field("0");
+        var price=Ui.field("");
+        price.setPromptText("Opcional · sem preço não vende");
+        var available=Ui.check("Disponível para venda",create||item.available());
+        var active=Ui.check("Ativo",create||item.active());
+        var f=new Ui.Form(create?"Novo produto":"Editar produto","Salvar")
+                .add("Código interno",code).add("Código de barras",barcode).add("Nome",name)
+                .add("Categoria",group).add("Unidade",unit).add("Origem",origin);
+        if(create)f.add("Preço (R$)",price).add("Saldo inicial",initial);
+        f.add("Estoque mínimo",minimum).add("Estoque",tracked).add("Venda",available).add("Situação",active);
+        initial.disableProperty().bind(tracked.selectedProperty().not());
+        minimum.disableProperty().bind(tracked.selectedProperty().not());
+        f.show(()->{
+            require(group.getValue()!=null,"Escolha a categoria.");
+            Draft draft=new Draft(code.getText(),barcode.getText(),name.getText(),group.getValue().id(),unit.getValue(),
+                    origin.getValue().equals("Revenda")?"REVENDA":"PRODUCAO",tracked.isSelected(),
+                    tracked.isSelected()?parse(minimum.getText()):BigDecimal.ZERO,available.isSelected(),active.isSelected());
+            var start=tracked.isSelected()?parse(initial.getText()):BigDecimal.ZERO;
+            var amount=price.getText().isBlank()?null:parse(price.getText());
+            return ()->App.services().catalog.save(App.token(),item,draft,amount,start);
+        },()->done("Produto salvo."));
+    }
+    @FXML private void priceChange() {
+        Item item=productTable.getSelectionModel().getSelectedItem();
+        var amount=Ui.field("");
+        var reason=Ui.field("");
+        new Ui.Form("Alterar preço","Confirmar").hint(item.name()+" · Preço atual: "+price(item.price()))
+                .add("Novo preço (R$)",amount).add("Motivo",reason).show(()->{
+                    var next=parse(amount.getText());
+                    String why=reason.getText();
+                    return ()->App.services().catalog.changePrice(App.token(),item,next,why);
+                },()->done("Preço atualizado. As vendas anteriores foram preservadas."));
+    }
+    private void done(String message) {feedbackLabel.setText(message);reload();}
 }

@@ -1,35 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.WorkspaceController" styleClass="app-root">
+<BorderPane fx:id="workspace" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.padaria3irmaos.controller.WorkspaceController" styleClass="app-root">
+    <top>
+        <HBox fx:id="topBar" alignment="CENTER_LEFT" spacing="14" styleClass="top-bar" visible="false" managed="false">
+            <MenuButton fx:id="menu" text="Menu" styleClass="secondary-button"/>
+            <Label text="Padaria 3 Irmãos" styleClass="brand-name"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="compactUser" onAction="#changePassword" styleClass="logout-button" accessibleText="Alterar minha senha"/>
+            <Button text="Sair" onAction="#signOut" styleClass="logout-button"/>
+        </HBox>
+    </top>
     <left>
-        <VBox prefWidth="242" spacing="18" styleClass="sidebar">
-            <HBox alignment="CENTER_LEFT" spacing="11" styleClass="brand-lockup">
-                <ImageView fitWidth="44" fitHeight="44" preserveRatio="true"><image><Image url="@../images/padaria-logo.png"/></image></ImageView>
+        <VBox fx:id="sidebar" prefWidth="232" spacing="10" styleClass="sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="brand-lockup">
+                <StackPane styleClass="crest" minWidth="68" minHeight="68">
+                    <ImageView fx:id="logo" fitWidth="52" preserveRatio="true" smooth="true"><image><Image url="@../images/brand.png"/></image></ImageView>
+                </StackPane>
                 <VBox spacing="2"><Label text="Padaria" styleClass="brand-name"/><Label text="3 IRMÃOS" styleClass="brand-caption"/></VBox>
             </HBox>
             <Separator styleClass="sidebar-separator"/>
-            <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <VBox fx:id="navigation" spacing="4" VBox.vgrow="ALWAYS">
                 <Label text="MENU PRINCIPAL" styleClass="nav-heading"/>
-                <Button fx:id="dashboardNav" id="dashboardNav" text="⌂   Visão geral" onAction="#showDashboard" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button fx:id="posNav" id="posNav" text="▣   Frente de caixa" onAction="#showPos" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button fx:id="productsNav" id="productsNav" text="▤   Produtos" onAction="#showProducts" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button fx:id="stockNav" id="stockNav" text="◫   Estoque" onAction="#showStock" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button fx:id="suppliersNav" id="suppliersNav" text="⇄   Fornecedores" onAction="#showSuppliers" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button fx:id="salesNav" id="salesNav" text="▧   Vendas" onAction="#showSales" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button fx:id="cashNav" id="cashNav" text="\$   Caixa" onAction="#showCash" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button fx:id="reportsNav" id="reportsNav" text="▥   Relatórios" onAction="#showReports" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button fx:id="usersNav" id="usersNav" text="♙   Usuários" onAction="#showUsers" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="dashboardNav" userData="dashboard" text="Visão geral" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="⌂" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="posNav" userData="pos" text="Frente de caixa" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="▣" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="productsNav" userData="products" text="Produtos" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="▤" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="stockNav" userData="stock" text="Estoque" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="◫" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="customersNav" userData="customers" text="Clientes" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="♧" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="suppliersNav" userData="suppliers" text="Fornecedores" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="⇄" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="salesNav" userData="sales" text="Vendas" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="▧" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="cashNav" userData="cash" text="Caixa" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="\$" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="reportsNav" userData="reports" text="Relatórios" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="▥" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button fx:id="usersNav" userData="users" text="Usuários" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><Label text="♙" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                </Button>
             </VBox>
-            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="profile-card">
-                <Label text="●" styleClass="profile-dot"/>
-                <VBox spacing="2" HBox.hgrow="ALWAYS"><Label fx:id="userLabel" text="Administrador" styleClass="profile-name"/><Label fx:id="roleLabel" text="ADMINISTRADOR" styleClass="profile-role"/></VBox>
-                <Button text="Sair" onAction="#signOut" styleClass="logout-button" accessibleText="Sair do sistema"/>
-            </HBox>
+            <VBox spacing="3" styleClass="profile-card">
+                <Label fx:id="userLabel" styleClass="profile-name"/>
+                <Label fx:id="roleLabel" styleClass="profile-role"/>
+                <HBox alignment="CENTER_LEFT">
+                    <Button text="Minha senha" onAction="#changePassword" styleClass="logout-button"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Sair" onAction="#signOut" styleClass="logout-button"/>
+                </HBox>
+            </VBox>
         </VBox>
     </left>
-    <center><StackPane fx:id="contentHost" styleClass="content-host"/></center>
+    <center>
+        <ScrollPane fx:id="viewport" fitToWidth="true" fitToHeight="true" styleClass="page-scroll">
+            <StackPane fx:id="contentHost" alignment="TOP_LEFT" minWidth="688" styleClass="content-host"/>
+        </ScrollPane>
+    </center>
 </BorderPane>

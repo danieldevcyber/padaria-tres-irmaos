@@ -1,19 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?><?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
-<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.DashboardController" spacing="22" styleClass="page-root">
-    <HBox alignment="CENTER_LEFT"><VBox spacing="6" HBox.hgrow="ALWAYS"><Label fx:id="greetingLabel" text="Bom dia!" styleClass="page-title"/><Label text="Resumo da operação de hoje · 28 dez 2026" styleClass="secondary-text"/></VBox><Label text="●   Dados demonstrativos" styleClass="demo-badge"/></HBox>
-    <HBox spacing="14">
-        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="VENDAS DE HOJE" styleClass="metric-label"/><Label text="R$ 1.284,60" styleClass="metric-value"/><Label text="↑ 8,2% em relação a ontem" styleClass="positive-text"/></VBox>
-        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="VENDAS REALIZADAS" styleClass="metric-label"/><Label text="48" styleClass="metric-value"/><Label text="Até às 10:45" styleClass="secondary-text"/></VBox>
-        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="CAIXA ATUAL" styleClass="metric-label"/><Label text="Aberto" styleClass="metric-value"/><Label text="Operador · turno da manhã" styleClass="secondary-text"/></VBox>
-        <VBox fx:id="adminSummary" styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="ITENS PARA REPOR" styleClass="metric-label"/><Label text="3" styleClass="metric-value"/><Label text="Abaixo do mínimo" styleClass="warning-text"/></VBox>
-    </HBox>
-    <HBox spacing="14" VBox.vgrow="ALWAYS">
-        <VBox spacing="14" styleClass="panel" HBox.hgrow="ALWAYS"><HBox alignment="CENTER_LEFT"><Label text="Vendas recentes" styleClass="section-title" HBox.hgrow="ALWAYS"/><Label text="Atualizado agora" styleClass="secondary-text"/></HBox>
-            <TableView fx:id="salesTable" VBox.vgrow="ALWAYS" styleClass="data-table"><columns>
-                <TableColumn fx:id="numberColumn" text="Venda" prefWidth="90"/><TableColumn fx:id="timeColumn" text="Horário" prefWidth="90"/><TableColumn fx:id="paymentColumn" text="Pagamento" prefWidth="120"/><TableColumn fx:id="totalColumn" text="Total" prefWidth="120"/><TableColumn fx:id="statusColumn" text="Situação" prefWidth="110"/>
-            </columns></TableView>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.padaria3irmaos.controller.DashboardController" spacing="16" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label fx:id="welcome" text="Visão geral" styleClass="page-title"/>
+            <Label fx:id="scope" text="Resumo de hoje · vendas concluídas" styleClass="secondary-text" wrapText="true"/>
         </VBox>
-        <VBox spacing="14" prefWidth="260" styleClass="panel"><Label text="Acesso rápido" styleClass="section-title"/><Button fx:id="quickPos" id="quickPos" text="Abrir frente de caixa   →" styleClass="quick-action" maxWidth="Infinity"/><Button fx:id="quickStock" id="quickStock" text="Consultar estoque   →" styleClass="quick-action" maxWidth="Infinity"/><Button fx:id="quickCash" id="quickCash" text="Ver fechamento   →" styleClass="quick-action" maxWidth="Infinity"/><Region VBox.vgrow="ALWAYS"/><Label text="Dica do dia" styleClass="field-label"/><Label text="Use Ctrl + F no PDV para focar a busca de produtos." wrapText="true" styleClass="secondary-text"/></VBox>
+        <Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
     </HBox>
+    <GridPane fx:id="metrics" hgap="12" vgap="12">
+        <VBox styleClass="metric-card" GridPane.hgrow="ALWAYS">
+            <Label text="VENDAS DE HOJE" styleClass="metric-label"/>
+            <Label fx:id="total" text="—" styleClass="metric-value"/>
+        </VBox>
+        <VBox styleClass="metric-card" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS">
+            <Label text="VENDAS REALIZADAS" styleClass="metric-label"/>
+            <Label fx:id="count" text="—" styleClass="metric-value"/>
+        </VBox>
+        <VBox styleClass="metric-card" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS">
+            <Label text="CAIXA ATUAL" styleClass="metric-label"/>
+            <Label fx:id="shift" text="—" styleClass="metric-value"/>
+        </VBox>
+        <VBox fx:id="adminSummary" styleClass="metric-card" GridPane.columnIndex="3" GridPane.hgrow="ALWAYS">
+            <Label text="ITENS PARA REPOR" styleClass="metric-label"/>
+            <Label fx:id="low" text="—" styleClass="metric-value"/>
+        </VBox>
+    </GridPane>
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <VBox spacing="14" styleClass="panel" HBox.hgrow="ALWAYS">
+            <Label text="Vendas recentes" styleClass="section-title"/>
+            <TableView fx:id="salesTable" minHeight="165" VBox.vgrow="ALWAYS" styleClass="data-table"/>
+        </VBox>
+        <VBox spacing="12" prefWidth="218" minWidth="186" styleClass="panel">
+            <Label text="Acesso rápido" styleClass="section-title"/>
+            <Button fx:id="quickPos" text="Frente de caixa   →" styleClass="quick-action" maxWidth="Infinity"/>
+            <Button fx:id="quickCash" text="Operar caixa   →" styleClass="quick-action" maxWidth="Infinity"/>
+            <Button fx:id="quickStock" text="Consultar estoque   →" styleClass="quick-action" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="tip" text="Abra o caixa para começar a vender." wrapText="true" styleClass="secondary-text"/>
+        </VBox>
+    </HBox>
+    
 </VBox>
