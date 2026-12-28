@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.StockController" spacing="18" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Estoque" styleClass="page-title"/><Label text="Saldo atual e itens que precisam de reposição" styleClass="secondary-text"/></VBox><Button fx:id="movementButton" text="＋  Registrar movimentação" onAction="#registerMovement" styleClass="primary-button"/></HBox>
+    <HBox spacing="12"><VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="ITENS CADASTRADOS" styleClass="metric-label"/><Label text="6" styleClass="metric-value"/></VBox><VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="ABAIXO DO MÍNIMO" styleClass="metric-label"/><Label text="1" styleClass="metric-value warning-text"/></VBox><VBox styleClass="metric-card" HBox.hgrow="ALWAYS"><Label text="MOVIMENTOS HOJE" styleClass="metric-label"/><Label text="12" styleClass="metric-value"/></VBox></HBox>
+    <VBox spacing="12" styleClass="panel" VBox.vgrow="ALWAYS"><HBox alignment="CENTER_LEFT"><Label text="Posição de estoque" styleClass="section-title" HBox.hgrow="ALWAYS"/><Button text="Ver movimentações" onAction="#registerMovement" styleClass="secondary-button"/></HBox><TableView fx:id="stockTable" styleClass="data-table" VBox.vgrow="ALWAYS"/><Label fx:id="feedbackLabel" styleClass="helper-text"/></VBox>
+</VBox>

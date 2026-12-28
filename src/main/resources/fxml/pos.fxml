@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?><?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.PosController" spacing="18" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Frente de caixa" styleClass="page-title"/><Label text="Busque produtos e monte a venda" styleClass="secondary-text"/></VBox><Label text="CAIXA ABERTO" styleClass="status-pill status-positive"/></HBox>
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox spacing="12" prefWidth="340" styleClass="panel"><Label text="Adicionar produtos" styleClass="section-title"/><TextField fx:id="searchField" promptText="Buscar por nome ou código  (Ctrl+F)"/><Label text="Toque duas vezes em um item para adicionar" styleClass="helper-text"/><ListView fx:id="resultsList" VBox.vgrow="ALWAYS" styleClass="product-results"/></VBox>
+        <VBox spacing="12" styleClass="panel" HBox.hgrow="ALWAYS"><HBox alignment="CENTER_LEFT"><Label text="Venda atual" styleClass="section-title" HBox.hgrow="ALWAYS"/><Label text="#1049" styleClass="secondary-text"/></HBox><TableView fx:id="cartTable" VBox.vgrow="ALWAYS" styleClass="data-table"/><HBox alignment="CENTER_LEFT" spacing="12"><Label fx:id="feedbackLabel" text="Selecione um produto para começar." styleClass="secondary-text" HBox.hgrow="ALWAYS"/><Button text="Remover item" onAction="#removeSelected" styleClass="secondary-button"/></HBox>
+            <VBox spacing="11" styleClass="total-panel"><HBox><Label text="Total da venda" styleClass="total-caption" HBox.hgrow="ALWAYS"/><Label fx:id="totalLabel" text="R$ 0,00" styleClass="total-value"/></HBox><HBox spacing="10"><Button text="Pagamento: Dinheiro  ▾" styleClass="secondary-button" HBox.hgrow="ALWAYS"/><Button text="Concluir venda" onAction="#finishSale" styleClass="primary-button" HBox.hgrow="ALWAYS"/></HBox></VBox>
+        </VBox>
+    </HBox>
+</VBox>

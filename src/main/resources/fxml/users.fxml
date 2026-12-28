@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.UsersController" spacing="18" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Usuários e permissões" styleClass="page-title"/><Label text="Acesso administrativo · permissões simuladas" styleClass="secondary-text"/></VBox><Button text="＋  Novo usuário" onAction="#newUser" styleClass="primary-button"/></HBox>
+    <VBox spacing="12" styleClass="panel" VBox.vgrow="ALWAYS"><Label text="Contas de demonstração" styleClass="section-title"/><TableView fx:id="usersTable" styleClass="data-table" VBox.vgrow="ALWAYS"/><Label fx:id="feedbackLabel" styleClass="helper-text"/></VBox>
+</VBox>

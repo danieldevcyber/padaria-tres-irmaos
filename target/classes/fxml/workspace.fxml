@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.WorkspaceController" styleClass="app-root">
+    <left>
+        <VBox prefWidth="242" spacing="18" styleClass="sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="11" styleClass="brand-lockup">
+                <ImageView fitWidth="44" fitHeight="44" preserveRatio="true"><image><Image url="@../images/padaria-logo.png"/></image></ImageView>
+                <VBox spacing="2"><Label text="Padaria" styleClass="brand-name"/><Label text="3 IRMÃOS" styleClass="brand-caption"/></VBox>
+            </HBox>
+            <Separator styleClass="sidebar-separator"/>
+            <VBox spacing="5" VBox.vgrow="ALWAYS">
+                <Label text="MENU PRINCIPAL" styleClass="nav-heading"/>
+                <Button fx:id="dashboardNav" id="dashboardNav" text="⌂   Visão geral" onAction="#showDashboard" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="posNav" id="posNav" text="▣   Frente de caixa" onAction="#showPos" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="productsNav" id="productsNav" text="▤   Produtos" onAction="#showProducts" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="stockNav" id="stockNav" text="◫   Estoque" onAction="#showStock" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="suppliersNav" id="suppliersNav" text="⇄   Fornecedores" onAction="#showSuppliers" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="salesNav" id="salesNav" text="▧   Vendas" onAction="#showSales" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="cashNav" id="cashNav" text="\$   Caixa" onAction="#showCash" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="reportsNav" id="reportsNav" text="▥   Relatórios" onAction="#showReports" styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="usersNav" id="usersNav" text="♙   Usuários" onAction="#showUsers" styleClass="nav-button" maxWidth="Infinity"/>
+            </VBox>
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="profile-card">
+                <Label text="●" styleClass="profile-dot"/>
+                <VBox spacing="2" HBox.hgrow="ALWAYS"><Label fx:id="userLabel" text="Administrador" styleClass="profile-name"/><Label fx:id="roleLabel" text="ADMINISTRADOR" styleClass="profile-role"/></VBox>
+                <Button text="Sair" onAction="#signOut" styleClass="logout-button" accessibleText="Sair do sistema"/>
+            </HBox>
+        </VBox>
+    </left>
+    <center><StackPane fx:id="contentHost" styleClass="content-host"/></center>
+</BorderPane>

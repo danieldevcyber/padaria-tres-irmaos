@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.SalesController" spacing="18" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Histórico de vendas" styleClass="page-title"/><Label text="Consulte as vendas simuladas e seus detalhes" styleClass="secondary-text"/></VBox><Button text="Exportar" styleClass="secondary-button"/></HBox>
+    <HBox spacing="10" styleClass="toolbar"><TextField promptText="Número da venda ou operador" HBox.hgrow="ALWAYS"/><DatePicker promptText="Data inicial"/><DatePicker promptText="Data final"/><ComboBox promptText="Todas as situações" prefWidth="170"/><Button text="Filtrar" styleClass="secondary-button"/></HBox>
+    <VBox spacing="12" styleClass="panel" VBox.vgrow="ALWAYS"><Label text="Vendas recentes" styleClass="section-title"/><TableView fx:id="salesTable" styleClass="data-table" VBox.vgrow="ALWAYS"/></VBox>
+</VBox>
