@@ -5,7 +5,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.LoginController" styleClass="login-root">
-    <GridPane styleClass="login-card">
+    <GridPane styleClass="login-card" maxWidth="1120" maxHeight="740">
         <columnConstraints>
             <ColumnConstraints percentWidth="52"/>
             <ColumnConstraints percentWidth="48"/>
@@ -13,8 +13,8 @@
         <rowConstraints><RowConstraints percentHeight="100"/></rowConstraints>
         <VBox fx:id="brand" alignment="CENTER" spacing="22" styleClass="login-brand">
             <ImageView fx:id="logo" preserveRatio="true" smooth="true"><image><Image url="@../images/brand.png"/></image></ImageView>
-            <VBox alignment="CENTER" spacing="8"><Label text="PADARIA 3 IRMÃOS" styleClass="login-brand-title"/><Label text="Gestão simples para o dia a dia." styleClass="login-brand-subtitle"/></VBox>
-            <Label text="GESTÃO COMERCIAL" styleClass="eyebrow"/>
+            <VBox alignment="CENTER" spacing="8"><Label text="PADARIA 3 IRMÃOS" styleClass="login-brand-title"/><Label text="Vendas, estoque e caixa" styleClass="login-brand-subtitle"/></VBox>
+
         </VBox>
         <StackPane GridPane.columnIndex="1" styleClass="login-form">
         <VBox alignment="CENTER_LEFT" spacing="11" maxWidth="400">

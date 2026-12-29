@@ -2,23 +2,34 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="br.com.padaria3irmaos.controller.ReportsController" spacing="16" styleClass="page-root">
-    <HBox alignment="CENTER_LEFT" spacing="10">
-        <VBox spacing="5" HBox.hgrow="ALWAYS">
+      fx:controller="br.com.padaria3irmaos.controller.ReportsController" spacing="14" styleClass="page-root">
+    <VBox fx:id="controls" spacing="14">
+        <HBox alignment="CENTER_LEFT" spacing="8">
             <Label text="Relatórios" styleClass="page-title"/>
-            <Label text="Escolha o relatório e o período da consulta." styleClass="secondary-text" wrapText="true"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="previewButton" text="Gerar prévia" onAction="#generate" styleClass="secondary-button"/>
+            <Button fx:id="viewButton" text="Ver documento" onAction="#view" styleClass="secondary-button"/>
+            <Button fx:id="exportButton" text="Exportar PDF" onAction="#export" styleClass="primary-button"/>
+        </HBox>
+        <VBox spacing="12" styleClass="panel">
+            <FlowPane hgap="10" vgap="10" rowValignment="BOTTOM">
+                <VBox spacing="5">
+                    <Label text="Relatório" styleClass="field-label"/>
+                    <ComboBox fx:id="reportType" prefWidth="222" accessibleText="Relatório"/>
+                </VBox>
+                <VBox spacing="5"><Label text="De" styleClass="field-label"/><DatePicker fx:id="from" editable="false" accessibleText="Data inicial"/></VBox>
+                <VBox spacing="5"><Label text="Até" styleClass="field-label"/><DatePicker fx:id="to" editable="false" accessibleText="Data final"/></VBox>
+                <Button text="Limpar filtros" onAction="#reset" styleClass="secondary-button"/>
+            </FlowPane>
+            <FlowPane fx:id="filtersPane" hgap="10" vgap="10" rowValignment="BOTTOM"/>
         </VBox>
-        
+    </VBox>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="feedbackLabel" wrapText="true" styleClass="helper-text" HBox.hgrow="ALWAYS"/>
+        <Button fx:id="cancelButton" text="Cancelar" onAction="#cancel" visible="false" managed="false" styleClass="secondary-button"/>
     </HBox>
-    <FlowPane hgap="10" vgap="10" rowValignment="BOTTOM" styleClass="panel">
-        <VBox spacing="6"><Label text="Relatório" styleClass="field-label"/><ComboBox fx:id="reportType" prefWidth="222"/></VBox>
-        <VBox spacing="6"><Label text="De" styleClass="field-label"/><DatePicker fx:id="from" editable="false"/></VBox>
-        <VBox spacing="6"><Label text="Até" styleClass="field-label"/><DatePicker fx:id="to" editable="false"/></VBox>
-        <Button text="Gerar prévia" onAction="#generate" styleClass="primary-button"/>
-    </FlowPane>
     <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
-        <TextField fx:id="filter" promptText="Filtrar linhas da prévia" accessibleText="Buscar na prévia"/>
+        <TextField fx:id="filter" promptText="Localizar somente nas linhas da prévia" accessibleText="Buscar na prévia"/>
         <TableView fx:id="table" minHeight="160" VBox.vgrow="ALWAYS" styleClass="data-table"/>
     </VBox>
-    <Label fx:id="feedbackLabel" wrapText="true" styleClass="helper-text"/>
 </VBox>

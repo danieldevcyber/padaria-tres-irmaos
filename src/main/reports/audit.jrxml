@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="audit" language="java" pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="772" leftMargin="35" rightMargin="35" topMargin="25" bottomMargin="23"
+              whenNoDataType="AllSectionsNoDetail">
+    <style name="cell" default="true" fontName="DejaVu Sans" fontSize="8.5" forecolor="#402219" vTextAlign="Middle"/>
+    <style name="heading" style="cell" fontSize="8.5" bold="true" forecolor="#FFF9EF"/>
+    <style name="meta" style="cell" fontSize="9.0" forecolor="#705346"/>
+    <style name="brand" style="cell" fontSize="10.0" bold="true" forecolor="#9E3E17"/>
+    <style name="title" style="cell" fontName="DejaVu Serif" fontSize="19.0" bold="true"/>
+    <parameter name="LOGO" class="java.awt.Image" forPrompting="false"/>
+    <parameter name="EMISSAO" class="java.lang.String"/>
+    <parameter name="RESPONSAVEL" class="java.lang.String"/>
+    <parameter name="FILTROS" class="java.lang.String"/>
+    <parameter name="RESUMO" class="java.lang.String"/>
+    <field name="data" class="java.util.Date"/>
+    <field name="usuario" class="java.lang.String"/>
+    <field name="modulo" class="java.lang.String"/>
+    <field name="acao" class="java.lang.String"/>
+    <field name="entidade" class="java.lang.String"/>
+    <field name="identificador" class="java.lang.String"/>
+    <field name="anterior" class="java.lang.String"/>
+    <field name="novo" class="java.lang.String"/>
+    <field name="motivo" class="java.lang.String"/>
+    <field name="resultado" class="java.lang.String"/>
+    <pageHeader height="105">
+        <element kind="image" x="0" y="0" width="49" height="49" onErrorType="Blank">
+            <expression><![CDATA[$P{LOGO}]]></expression>
+        </element>
+        <element kind="staticText" x="61" y="2" width="435" height="15" style="brand"><text><![CDATA[PADARIA 3 IRMÃOS    /    16]]></text></element>
+        <element kind="staticText" x="60" y="19" width="480" height="30" style="title"><text><![CDATA[Auditoria]]></text></element>
+        <element kind="textField" x="542" y="4" width="230" height="16" style="meta" hTextAlign="Right"><expression><![CDATA[$P{EMISSAO}]]></expression></element>
+        <element kind="textField" x="534" y="22" width="238" height="27" style="meta" hTextAlign="Right" textAdjust="ScaleFont"><expression><![CDATA[$P{RESPONSAVEL}]]></expression></element>
+        <element kind="rectangle" x="0" y="58" width="772" height="2" mode="Opaque" backcolor="#E18A2C"><pen lineWidth="0.0"/></element>
+        <element kind="textField" x="0" y="65" width="772" height="34" style="meta" textAdjust="StretchHeight"><expression><![CDATA[$P{FILTROS}]]></expression></element>
+    </pageHeader>
+    <columnHeader height="28">
+        <element kind="rectangle" x="0" y="0" width="772" height="28" mode="Opaque" backcolor="#402219"><pen lineWidth="0.0"/></element>
+        <element kind="staticText" x="5" y="0" width="79" height="28" style="heading"><text><![CDATA[Data]]></text></element>
+        <element kind="staticText" x="94" y="0" width="59" height="28" style="heading"><text><![CDATA[Usuário]]></text></element>
+        <element kind="staticText" x="163" y="0" width="60" height="28" style="heading"><text><![CDATA[Módulo]]></text></element>
+        <element kind="staticText" x="233" y="0" width="95" height="28" style="heading"><text><![CDATA[Ação]]></text></element>
+        <element kind="staticText" x="338" y="0" width="75" height="28" style="heading"><text><![CDATA[Cadastro]]></text></element>
+        <element kind="staticText" x="423" y="0" width="32" height="28" style="heading"><text><![CDATA[ID]]></text></element>
+        <element kind="staticText" x="465" y="0" width="63" height="28" style="heading"><text><![CDATA[Anterior]]></text></element>
+        <element kind="staticText" x="538" y="0" width="63" height="28" style="heading"><text><![CDATA[Novo]]></text></element>
+        <element kind="staticText" x="611" y="0" width="81" height="28" style="heading"><text><![CDATA[Motivo]]></text></element>
+        <element kind="staticText" x="702" y="0" width="65" height="28" style="heading"><text><![CDATA[Resultado]]></text></element>
+    </columnHeader>
+    <detail>
+        <band height="25" splitType="Prevent">
+            <element kind="rectangle" x="0" y="0" width="772" height="25" mode="Opaque" backcolor="#FBF5EB" stretchType="ContainerHeight">
+                <printWhenExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></printWhenExpression>
+                <pen lineWidth="0.0"/>
+            </element>
+            <element kind="textField" x="5" y="4" width="79" height="17" style="cell" pattern="dd/MM/yyyy HH:mm" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{data}]]></expression></element>
+            <element kind="textField" x="94" y="4" width="59" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{usuario}]]></expression></element>
+            <element kind="textField" x="163" y="4" width="60" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{modulo}]]></expression></element>
+            <element kind="textField" x="233" y="4" width="95" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{acao}]]></expression></element>
+            <element kind="textField" x="338" y="4" width="75" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{entidade}]]></expression></element>
+            <element kind="textField" x="423" y="4" width="32" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{identificador}]]></expression></element>
+            <element kind="textField" x="465" y="4" width="63" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{anterior}]]></expression></element>
+            <element kind="textField" x="538" y="4" width="63" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{novo}]]></expression></element>
+            <element kind="textField" x="611" y="4" width="81" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{motivo}]]></expression></element>
+            <element kind="textField" x="702" y="4" width="65" height="17" style="cell" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{resultado}]]></expression></element>
+        </band>
+    </detail>
+    <pageFooter height="25">
+        <element kind="rectangle" x="0" y="1" width="772" height="1" mode="Opaque" backcolor="#E9D7C1"><pen lineWidth="0.0"/></element>
+        <element kind="staticText" x="0" y="6" width="636" height="17" style="meta"><text><![CDATA[Eventos registrados em ordem cronológica inversa. Uso restrito à administração.]]></text></element>
+        <element kind="textField" x="635" y="6" width="137" height="17" style="brand" hTextAlign="Right"><expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression></element>
+    </pageFooter>
+    <summary height="41" splitType="Prevent">
+        <element kind="rectangle" x="0" y="7" width="772" height="34" mode="Opaque" backcolor="#F7E8D2"><pen lineWidth="0.0"/></element>
+        <element kind="textField" x="10" y="8" width="752" height="32" style="brand"><expression><![CDATA[$P{RESUMO} == null ? "Registros: " + $V{REPORT_COUNT} : $P{RESUMO}]]></expression></element>
+    </summary>
+</jasperReport>

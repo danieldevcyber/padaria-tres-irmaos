@@ -22,7 +22,7 @@ As migrações ficam em `src/main/resources/db/migration`. Cada uma deve ser imu
 
 ## Modo de conexão externa
 
-Uso opcional, destinado a um ambiente gerenciado. O aplicativo não toca em serviços já existentes quando está no modo local. Se `PADARIA_DB_URL` for definida, ele usa exclusivamente a conexão informada e não faz instalação local nem migração automática externa. Um erro não provoca troca silenciosa de base.
+Para usar o serviço da máquina, configure a chave de `padaria_app` em `%LOCALAPPDATA%\Padaria3Irmaos\localhost.key` para o banco já migrado em `localhost:5432/padaria`. A configuração por `PADARIA_DB_URL` tem prioridade sobre esse arquivo. O aplicativo não toca em serviços já existentes quando está no modo local. Se `PADARIA_DB_URL` for definida, ele usa exclusivamente a conexão informada e não faz instalação local nem migração automática externa. Um erro não provoca troca silenciosa de base.
 
 | Variável | Finalidade |
 |---|---|
@@ -48,4 +48,4 @@ O acesso JDBC direto é indicado apenas para ambiente de confiança. Para estaç
 
 ## Limites de homologação
 
-O MVP não substitui a verificação dos requisitos fiscais e operacionais da loja. Integrações de Pix, cartão, impressora, balança, backup automático, fichas técnicas de produção, emissão fiscal, descontos e devoluções parciais não estão habilitadas. Os relatórios são prévias internas. As visões PostgreSQL servem de base para futuros modelos no Jaspersoft Studio, sem exigir JasperReports no cliente nesta etapa. Não use dados reais antes de revisar permissões, recuperação e processos de conferência.
+O MVP não substitui a verificação dos requisitos fiscais e operacionais da loja. Integrações de Pix, cartão, impressora, balança, backup automático, fichas técnicas de produção, emissão fiscal, descontos e devoluções parciais não estão habilitadas. A aplicação utiliza o JasperReports para visualizar e exportar os [17 relatórios](relatorios.md) com as visões PostgreSQL. O perfil administrador pode gerar PDFs. Restrinja o acesso aos arquivos exportados. Não use dados reais antes de revisar permissões, recuperação e processos de conferência.

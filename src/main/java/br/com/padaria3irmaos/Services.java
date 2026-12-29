@@ -33,9 +33,20 @@ public final class Services implements AutoCloseable {
         String terminal=System.getenv().getOrDefault("PADARIA_TERMINAL","CAIXA01");
         String jdbc=System.getenv("PADARIA_DB_URL");
         String home=System.getProperty("padaria.local.home");
+        String base=System.getenv("LOCALAPPDATA");
+        String user=System.getenv("PADARIA_DB_USER");
+        String password=System.getenv("PADARIA_DB_PASSWORD");
+        if (jdbc==null && home==null && base!=null) {
+            Path key=Path.of(base,"Padaria3Irmaos","localhost.key");
+            if (java.nio.file.Files.exists(key)) {
+                jdbc="jdbc:postgresql://localhost:5432/padaria";
+                user="padaria_app";
+                password=java.nio.file.Files.readString(key).strip();
+            }
+        }
         if (jdbc!=null && home==null) {
-            String user=Objects.requireNonNull(System.getenv("PADARIA_DB_USER"),"PADARIA_DB_USER");
-            String password=Objects.requireNonNull(System.getenv("PADARIA_DB_PASSWORD"),"PADARIA_DB_PASSWORD");
+            Objects.requireNonNull(user,"PADARIA_DB_USER");
+            Objects.requireNonNull(password,"PADARIA_DB_PASSWORD");
             if (!jdbc.startsWith("jdbc:postgresql://") || password.isBlank()) throw new IOException("Configuração PostgreSQL inválida.");
             Database db=new Database(jdbc,user,password);
             if (!db.transaction(sql->sql.exists("""
@@ -44,7 +55,6 @@ public final class Services implements AutoCloseable {
                 """))) throw new IOException("Configure uma conta de aplicação sem privilégios administrativos.");
             return new Services(db,null,terminal);
         }
-        String base=System.getenv("LOCALAPPDATA");
         if (base==null && home==null) throw new IOException("Configure um PostgreSQL externo ou use Windows x64.");
         LocalPostgres server=LocalPostgres.start(home==null?Path.of(base,"Padaria3Irmaos","postgres"):Path.of(home));
         try {

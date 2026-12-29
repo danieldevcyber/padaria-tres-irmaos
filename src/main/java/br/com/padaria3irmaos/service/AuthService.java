@@ -23,8 +23,8 @@ public final class AuthService {
     }
 
     private static String hash(String password) {
-        require(password != null && !password.isBlank() && password.length() >= 12 && password.length() <= 128,
-                "Escolha uma senha de 12 a 128 caracteres.");
+        require(password != null && !password.isBlank() && password.length() >= 4 && password.length() <= 128,
+                "Escolha uma senha de 4 a 128 caracteres.");
         return Password.hash(password).addRandomSalt(16).with(ARGON).getResult();
     }
     private static boolean verify(String password, String stored) {

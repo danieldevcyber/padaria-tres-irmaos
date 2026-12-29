@@ -78,7 +78,7 @@ public final class WorkspaceController {
     @FXML private void changePassword() {
         PasswordField old=new PasswordField(),next=new PasswordField(),repeat=new PasswordField();
         new Ui.Form("Alterar minha senha","Salvar senha")
-                .hint("Use de 12 a 128 caracteres.")
+                .hint("Use de 4 a 128 caracteres.")
                 .add("Senha atual",old).add("Nova senha",next).add("Confirme",repeat)
                 .show(()->{
                     String current=old.getText(),value=next.getText();

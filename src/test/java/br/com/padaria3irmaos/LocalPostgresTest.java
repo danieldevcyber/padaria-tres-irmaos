@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @EnabledOnOs(OS.WINDOWS)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class LocalPostgresTest {
-    private static final String PASSWORD = "Teste-" + UUID.randomUUID();
+    private static final String PASSWORD = "1234";
     private LocalPostgres pg;
     private Database database;
     private Access access;
@@ -37,6 +37,7 @@ class LocalPostgresTest {
         access = new Access(database);
         auth = new AuthService(access,"CAIXA01");
         assertTrue(auth.needsSetup());
+        assertThrows(DomainException.class, () -> auth.setup("Administrador", "123"));
         auth.setup("Administrador", PASSWORD);
         admin=auth.signIn("ADMIN",PASSWORD).session();
         auth.createUser(admin,"Caixa da manhã","balcao",Role.OPERADOR,PASSWORD);
@@ -202,7 +203,7 @@ class LocalPostgresTest {
     @Test void authorizationAndSessions() throws Exception {
         assertFalse(auth.needsSetup());
         assertThrows(DomainException.class,()->auth.setup("Outro",PASSWORD));
-        assertThrows(DomainException.class,()->auth.signIn("admin","admin123"));
+        assertThrows(DomainException.class,()->auth.signIn("admin",UUID.randomUUID().toString()));
         assertThrows(DomainException.Denied.class,()->auth.users(operator));
         assertThrows(DomainException.Denied.class,()->auth.createUser(operator,"Outro","outro",Role.ADMINISTRADOR,PASSWORD));
         assertThrows(DomainException.Expired.class,()->auth.users(UUID.randomUUID()));

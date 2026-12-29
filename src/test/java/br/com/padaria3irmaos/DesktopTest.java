@@ -132,6 +132,17 @@ class DesktopTest {
             visit("customers","people");
             visit("suppliers","receive");
             visit("reports","reportType");
+            fx(()->{find("previewButton",Button.class).fire();return null;});
+            await("prévia das vendas",20,()->find("table",TableView.class).getItems().size()==1);
+            fx(()->{find("viewButton",Button.class).fire();return null;});
+            await("página do JasperReports",40,()->Window.getWindows().stream()
+                    .map(w->w.getScene().lookup("#reportPage"))
+                    .anyMatch(n->n instanceof javafx.scene.image.ImageView img && img.getImage()!=null));
+            fx(()->{
+                Window.getWindows().stream().filter(w->w.getScene().lookup("#reportPage")!=null)
+                        .findFirst().orElseThrow().hide();
+                return null;
+            });
             visit("users","usersTable");
             fx(()->{stage.setMaximized(true);return null;});
             visit("dashboard","quickPos");

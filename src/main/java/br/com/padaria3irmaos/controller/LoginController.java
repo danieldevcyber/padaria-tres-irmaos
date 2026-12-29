@@ -31,8 +31,8 @@ public final class LoginController {
         passwordField.visibleProperty().bind(visiblePassword.visibleProperty().not());
         usernameField.textProperty().addListener(o -> errorLabel.setText(""));
         passwordField.textProperty().addListener(o -> errorLabel.setText(""));
-        logo.fitWidthProperty().bind(Bindings.min(156, Bindings.min(
-                brand.widthProperty().multiply(0.38), brand.heightProperty().multiply(0.3))));
+        logo.fitWidthProperty().bind(Bindings.min(232, Bindings.min(
+                brand.widthProperty().multiply(0.54), brand.heightProperty().multiply(0.40))));
         Platform.runLater(this::connect);
     }
 
@@ -60,7 +60,7 @@ public final class LoginController {
             usernameField.setEditable(!first);
             usernameField.setText(first?"admin":"");
             submit.setText(first?"Criar administrador":"Entrar");
-            footer.setText(first?"Escolha uma senha de 12 a 128 caracteres. Guarde-a em local seguro.":
+            footer.setText(first?"Escolha uma senha de 4 a 128 caracteres. Guarde-a em local seguro.":
                     (App.services().isLocal()?"Banco local":"Banco compartilhado")+"  ·  Padaria 3 Irmãos");
             (first?passwordField:usernameField).requestFocus();
         },error->{
@@ -95,7 +95,7 @@ public final class LoginController {
         PasswordField next=new PasswordField(),check=new PasswordField();
         boolean[] saved={false};
         new Ui.Form("Substitua a senha temporária","Salvar senha")
-                .hint("Use de 12 a 128 caracteres.")
+                .hint("Use de 4 a 128 caracteres.")
                 .add("Nova senha",next).add("Confirme",check).show(()->{
                     String value=next.getText();
                     br.com.padaria3irmaos.model.DomainException.require(value.equals(check.getText()),"As senhas não coincidem.");

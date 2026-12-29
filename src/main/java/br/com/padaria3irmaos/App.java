@@ -65,7 +65,7 @@ public final class App extends Application {
             }
             if(root!=stage.getScene().getRoot())return;
             if(error==null) {
-                if(current!=null)idle.playFromStart();
+                recordActivity();
                 success.accept(value);
             } else {
                 Throwable cause=error instanceof CompletionException?error.getCause():error;
@@ -79,6 +79,10 @@ public final class App extends Application {
                 failure.accept(cause instanceof DomainException ? cause.getMessage() : "Falha ao processar a operação. Confira os dados.");
             }
         }));
+    }
+
+    public static void recordActivity() {
+        if (current != null) idle.playFromStart();
     }
 
     public static void enter(Account account) {

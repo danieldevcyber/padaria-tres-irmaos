@@ -31,7 +31,7 @@ public final class UsersController {
         var pw=new PasswordField();var confirm=new PasswordField();
         var form=new Ui.Form(existing==null?"Novo usuário":"Redefinir senha de "+existing.name(),"Salvar");
         if(existing==null)form.add("Nome",name).add("Login",login).add("Perfil",role);
-        form.hint("Use uma senha temporária de 12 a 128 caracteres. A troca será obrigatória ao entrar.")
+        form.hint("Use uma senha temporária de 4 a 128 caracteres. A troca será obrigatória ao entrar.")
             .add("Senha temporária",pw).add("Confirme",confirm)
             .show(()->{
                 String password=pw.getText(),full=name.getText(),username=login.getText();

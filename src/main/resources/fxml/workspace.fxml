@@ -17,7 +17,7 @@
         <VBox fx:id="sidebar" prefWidth="232" spacing="10" styleClass="sidebar">
             <HBox alignment="CENTER_LEFT" spacing="12" styleClass="brand-lockup">
                 <StackPane styleClass="crest" minWidth="68" minHeight="68">
-                    <ImageView fx:id="logo" fitWidth="52" preserveRatio="true" smooth="true"><image><Image url="@../images/brand.png"/></image></ImageView>
+                    <ImageView fx:id="logo" fitWidth="64" preserveRatio="true" smooth="true"><image><Image url="@../images/brand.png"/></image></ImageView>
                 </StackPane>
                 <VBox spacing="2"><Label text="Padaria" styleClass="brand-name"/><Label text="3 IRMÃOS" styleClass="brand-caption"/></VBox>
             </HBox>
