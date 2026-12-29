@@ -1,24 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import br.com.padaria3irmaos.controller.ResponsivePair?>
 <VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="br.com.padaria3irmaos.controller.StockController" spacing="16" styleClass="page-root">
-    <HBox alignment="CENTER_LEFT" spacing="10">
-        <VBox spacing="5" HBox.hgrow="ALWAYS">
+    <ResponsivePair breakpoint="486">
+        <VBox spacing="5" GridPane.hgrow="ALWAYS">
             <Label text="Estoque" styleClass="page-title"/>
             <Label text="Saldos e níveis mínimos" styleClass="secondary-text" wrapText="true"/>
         </VBox>
-        <Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
-        <Button fx:id="movementButton" text="Registrar movimento" onAction="#registerMovement" styleClass="primary-button"/>
-    </HBox>
-    <HBox spacing="12">
-        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+        <HBox GridPane.columnIndex="1" GridPane.halignment="RIGHT" maxWidth="-Infinity" minWidth="-Infinity" alignment="CENTER_RIGHT" spacing="8">
+            <Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
+            <Button fx:id="movementButton" text="Registrar movimento" onAction="#registerMovement" styleClass="primary-button"/>
+        </HBox>
+    </ResponsivePair>
+    <GridPane fx:id="metrics" hgap="12" vgap="10">
+        <VBox styleClass="metric-card" GridPane.columnIndex="0">
             <Label text="PRODUTOS CONTROLADOS" styleClass="metric-label"/><Label fx:id="count" text="—" styleClass="metric-value"/>
         </VBox>
-        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+        <VBox styleClass="metric-card" GridPane.columnIndex="1">
             <Label text="NO MÍNIMO OU ABAIXO" styleClass="metric-label"/><Label fx:id="low" text="—" styleClass="metric-value"/>
         </VBox>
-    </HBox>
+    </GridPane>
     <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
         <HBox spacing="12" alignment="CENTER_LEFT">
             <TextField fx:id="filter" promptText="Produto ou código" HBox.hgrow="ALWAYS"/>

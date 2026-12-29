@@ -30,6 +30,7 @@ final class ReportViewer {
         this.document = document;
         var window = new Stage();
         window.initOwner(App.window());
+        window.getIcons().setAll(App.window().getIcons());
         window.setTitle(title + " | Padaria 3 Irmãos");
         image.setId("reportPage");
         image.setPreserveRatio(true);
@@ -41,12 +42,14 @@ final class ReportViewer {
         next.setOnAction(e -> display(page+1));
         previous.getStyleClass().add("secondary-button");
         next.getStyleClass().add("secondary-button");
-        var controls = new HBox(15,previous,status,next,zoom);
+        var controls = new FlowPane(12, 6, previous, status, next, zoom);
         controls.setPadding(new Insets(10));
         controls.setAlignment(Pos.CENTER);
         var scene = new Scene(new BorderPane(scroll,controls,null,null,null),
                 Math.min(1140, App.window().getWidth()*.94), Math.min(820, App.window().getHeight()*.90));
         scene.getStylesheets().add(App.stylesheet());
+        window.setMinWidth(Math.min(376, App.window().getWidth()));
+        window.setMinHeight(Math.min(300, App.window().getHeight()));
         window.setScene(scene);
         window.setOnHidden(e -> { if (active != null) active.cancel(); });
         window.show();

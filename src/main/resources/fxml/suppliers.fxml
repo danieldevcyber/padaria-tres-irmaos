@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import br.com.padaria3irmaos.controller.ResponsivePair?>
 <VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="br.com.padaria3irmaos.controller.PeopleController" spacing="16" styleClass="page-root">
-    <HBox alignment="CENTER_LEFT" spacing="10">
-        <VBox spacing="5" HBox.hgrow="ALWAYS">
+    <ResponsivePair breakpoint="602">
+        <VBox spacing="5" GridPane.hgrow="ALWAYS">
             <Label text="Fornecedores" styleClass="page-title"/>
             <Label text="Cadastros e recebimento de mercadorias" styleClass="secondary-text" wrapText="true"/>
         </VBox>
-        <Button fx:id="receive" text="Entrada de mercadorias" onAction="#receive" styleClass="secondary-button"/><Button text="Novo fornecedor" onAction="#create" styleClass="primary-button"/>
-    </HBox>
+        <HBox GridPane.columnIndex="1" GridPane.halignment="RIGHT" maxWidth="-Infinity" minWidth="-Infinity" alignment="CENTER_RIGHT" spacing="8">
+            <Button fx:id="receive" text="Entrada de mercadorias" onAction="#receive" styleClass="secondary-button"/>
+            <Button text="Novo fornecedor" onAction="#create" styleClass="primary-button"/>
+        </HBox>
+    </ResponsivePair>
     <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
         <TextField fx:id="search" HBox.hgrow="ALWAYS" promptText="Nome, código ou CPF/CNPJ" onAction="#reload"/>
         <Button text="Buscar" onAction="#reload" styleClass="secondary-button"/>

@@ -83,7 +83,6 @@ public final class ReportsController {
             int index = table.getColumns().size();
             Ui.column(table,header,Math.max(125,header.length()*10),row -> row.get(index));
         }
-        table.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
         clear();
     }
 

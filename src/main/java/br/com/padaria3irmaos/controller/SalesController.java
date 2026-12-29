@@ -67,7 +67,7 @@ public final class SalesController {
             Ui.column(table,"Qtd.",112,l->number(l.amount())+" "+l.unit());
             Ui.column(table,"Unitário",105,l->price(l.price()));
             Ui.column(table,"Subtotal",106,l->money(l.total()));
-            table.getItems().setAll(lines);table.setPrefSize(550,265);
+            table.getItems().setAll(lines);table.setPrefSize(Ui.dialogWidth(590)-40,Ui.dialogContentHeight(265));
             Dialog<ButtonType> dialog=new Dialog<>();
             dialog.initOwner(App.window());dialog.setTitle("Itens vendidos");
             dialog.setHeaderText("Venda #"+sale.number()+" · "+sale.methods()+" · "+money(sale.total()));

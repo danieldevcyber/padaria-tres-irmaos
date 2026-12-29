@@ -2,6 +2,8 @@ package br.com.padaria3irmaos.controller;
 
 import br.com.padaria3irmaos.App;
 import javafx.css.PseudoClass;
+import javafx.beans.binding.Bindings;
+import javafx.scene.image.ImageView;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -14,6 +16,7 @@ import static br.com.padaria3irmaos.model.DomainException.require;
 
 public final class WorkspaceController {
     @FXML private BorderPane workspace;
+    @FXML private ImageView logo;
     @FXML private VBox sidebar,navigation;
     @FXML private HBox topBar;
     @FXML private ScrollPane viewport;
@@ -28,8 +31,11 @@ public final class WorkspaceController {
         var user=App.account();
         userLabel.setText(user.name());
         compactUser.setText(user.name()+" · Senha");
+        compactUser.setTooltip(new Tooltip(user.name()+" · Alterar minha senha"));
+        userLabel.setTooltip(new Tooltip(user.name()));
         roleLabel.setText(user.role().name());
-        var compact=workspace.widthProperty().lessThan(1000).or(workspace.heightProperty().lessThan(680));
+        logo.fitWidthProperty().bind(Bindings.min(146, Bindings.max(80, workspace.heightProperty().subtract(558))));
+        var compact=workspace.widthProperty().lessThan(1020).or(workspace.heightProperty().lessThan(620));
         sidebar.visibleProperty().bind(compact.not());
         sidebar.managedProperty().bind(sidebar.visibleProperty());
         topBar.visibleProperty().bind(compact);
@@ -47,12 +53,20 @@ public final class WorkspaceController {
             item.setOnAction(event->open(route));
             menu.getItems().add(item);
         }
-        contentHost.widthProperty().addListener((obs,old,width)->
-                contentHost.pseudoClassStateChanged(PseudoClass.getPseudoClass("narrow"),width.doubleValue()<900));
+        workspace.heightProperty().addListener(o -> updateDensity());
+        contentHost.widthProperty().addListener(o -> updateDensity());
+        updateDensity();
         contentHost.addEventFilter(KeyEvent.KEY_PRESSED,event->{
             if(controller instanceof PosController pos) pos.shortcut(event);
         });
         open("dashboard");
+    }
+
+    private void updateDensity() {
+        double width = contentHost.getWidth(), height = workspace.getHeight();
+        sidebar.pseudoClassStateChanged(PseudoClass.getPseudoClass("compact"), height < 760);
+        contentHost.pseudoClassStateChanged(PseudoClass.getPseudoClass("narrow"), width < 930 || height < 600);
+        contentHost.pseudoClassStateChanged(PseudoClass.getPseudoClass("wide"), width >= 1300 && height >= 800);
     }
 
     private boolean mayLeave() {
@@ -69,6 +83,7 @@ public final class WorkspaceController {
             if(controller instanceof DashboardController dashboard)dashboard.navigate(this::open);
             routes.forEach((key,button)->button.getStyleClass().remove("nav-active"));
             routes.get(route).getStyleClass().add("nav-active");
+            App.setSection(routes.get(route).getText());
         } catch(IOException exception) {
             exception.printStackTrace();
             Ui.error("Não foi possível carregar a tela "+routes.get(route).getText()+".");

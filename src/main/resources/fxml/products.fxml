@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import br.com.padaria3irmaos.controller.ResponsivePair?>
 <VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="br.com.padaria3irmaos.controller.ProductsController" spacing="16" styleClass="page-root">
     <HBox alignment="CENTER_LEFT" spacing="10">
@@ -9,13 +10,15 @@
             <Label text="Catálogo, categorias e preços" styleClass="secondary-text" wrapText="true"/>
         </VBox>
         <Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
-        <Button fx:id="newProductButton" text="＋  Novo produto" onAction="#addProduct" styleClass="primary-button"/>
+        <Button fx:id="newProductButton" text="Novo produto" onAction="#addProduct" styleClass="primary-button"/>
     </HBox>
-    <HBox spacing="10" styleClass="toolbar">
-        <TextField fx:id="searchField" promptText="Nome, código ou categoria" HBox.hgrow="ALWAYS"/>
-        <ComboBox fx:id="categoryFilter" prefWidth="185" promptText="Todas as categorias"/>
-        <Button fx:id="categories" text="Categorias" onAction="#showCategories" styleClass="secondary-button"/>
-    </HBox>
+    <ResponsivePair breakpoint="555" styleClass="toolbar">
+        <TextField fx:id="searchField" promptText="Nome, código ou categoria" GridPane.hgrow="ALWAYS"/>
+        <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="1">
+            <ComboBox fx:id="categoryFilter" prefWidth="185" maxWidth="Infinity" HBox.hgrow="ALWAYS" promptText="Todas as categorias"/>
+            <Button fx:id="categories" text="Categorias" onAction="#showCategories" styleClass="secondary-button"/>
+        </HBox>
+    </ResponsivePair>
     <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
         <HBox alignment="CENTER_LEFT" spacing="10">
             <Label fx:id="count" text="Catálogo" styleClass="section-title" HBox.hgrow="ALWAYS"/>

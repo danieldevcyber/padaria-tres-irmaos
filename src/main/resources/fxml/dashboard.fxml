@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import br.com.padaria3irmaos.controller.ResponsivePair?>
 <VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="br.com.padaria3irmaos.controller.DashboardController" spacing="16" styleClass="page-root">
     <HBox alignment="CENTER_LEFT" spacing="10">
@@ -11,7 +12,7 @@
         <Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
     </HBox>
     <GridPane fx:id="metrics" hgap="12" vgap="12">
-        <VBox styleClass="metric-card" GridPane.hgrow="ALWAYS">
+        <VBox styleClass="metric-card, metric-feature" GridPane.hgrow="ALWAYS">
             <Label text="VENDAS DE HOJE" styleClass="metric-label"/>
             <Label fx:id="total" text="—" styleClass="metric-value"/>
         </VBox>
@@ -28,19 +29,18 @@
             <Label fx:id="low" text="—" styleClass="metric-value"/>
         </VBox>
     </GridPane>
-    <HBox spacing="14" VBox.vgrow="ALWAYS">
-        <VBox spacing="14" styleClass="panel" HBox.hgrow="ALWAYS">
+    <ResponsivePair breakpoint="690" VBox.vgrow="ALWAYS" styleClass="overview">
+        <VBox spacing="14" minWidth="0" styleClass="panel" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
             <Label text="Vendas recentes" styleClass="section-title"/>
             <TableView fx:id="salesTable" minHeight="165" VBox.vgrow="ALWAYS" styleClass="data-table"/>
         </VBox>
-        <VBox spacing="12" prefWidth="218" minWidth="186" styleClass="panel">
+        <VBox spacing="10" GridPane.columnIndex="1" styleClass="panel, quick-panel">
             <Label text="Acesso rápido" styleClass="section-title"/>
-            <Button fx:id="quickPos" text="Frente de caixa   →" styleClass="quick-action" maxWidth="Infinity"/>
+            <Button fx:id="quickPos" text="Frente de caixa   →" styleClass="primary-button, quick-action, quick-sale" maxWidth="Infinity"/>
             <Button fx:id="quickCash" text="Operar caixa   →" styleClass="quick-action" maxWidth="Infinity"/>
             <Button fx:id="quickStock" text="Consultar estoque   →" styleClass="quick-action" maxWidth="Infinity"/>
             <Region VBox.vgrow="ALWAYS"/>
-            <Label fx:id="tip" text="Abra o caixa para começar a vender." wrapText="true" styleClass="secondary-text"/>
+            <Label fx:id="tip" maxWidth="Infinity" text="Abra o caixa para começar a vender." wrapText="true" styleClass="secondary-text"/>
         </VBox>
-    </HBox>
-    
+    </ResponsivePair>
 </VBox>

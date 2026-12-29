@@ -48,6 +48,31 @@ class DesktopTest {
             return !root.isDisabled()&&stage.getScene().lookup("#"+id)!=null;
         });
     }
+    private void resize(int width, int height) throws Exception {
+        // O Windows pode enviar as dimensões da janela anterior no primeiro pulso da nova tela.
+        await("janela " + width + " × " + height, 5, () -> {
+            if (Math.abs(stage.getWidth() - width) > 1) stage.setWidth(width);
+            if (Math.abs(stage.getHeight() - height) > 1) stage.setHeight(height);
+            var scene = stage.getScene();
+            if (Math.abs(scene.getWidth() - width) >= 40 || Math.abs(scene.getHeight() - height) >= 50) return false;
+            scene.getRoot().applyCss();
+            scene.getRoot().layout();
+            return true;
+        });
+    }
+
+    private void checkLayout(String firstId, String secondId, boolean stacked) throws Exception {
+        await("layout de " + firstId + " e " + secondId, 5, () -> {
+            var viewport = find("viewport", ScrollPane.class);
+            var left = find(firstId, Node.class);
+            var right = find(secondId, Node.class);
+            var first = left.localToScene(left.getLayoutBounds());
+            var second = right.localToScene(right.getLayoutBounds());
+            boolean fits = viewport.getContent().getLayoutBounds().getWidth() <= viewport.getViewportBounds().getWidth() + 1;
+            return fits && (stacked ? first.getMaxY() <= second.getMinY() : first.getMaxX() <= second.getMinX());
+        });
+    }
+
     private void visit(String route,String control) throws Exception {
         fx(()->{find(route+"Nav",Button.class).fire();return null;});
         ready(control);
@@ -82,13 +107,38 @@ class DesktopTest {
             });
             await("primeiro acesso",390,()->!stage.getScene().getRoot().isDisabled() &&
                     "Criar administrador".equals(find("submit",Button.class).getText()));
+            fx(()->{
+                assertTrue(stage.getIcons().stream().anyMatch(icon -> icon.getWidth() == 32));
+                for (var icon : stage.getIcons()) {
+                    assertFalse(icon.isError());
+                    assertTrue(icon.getUrl().endsWith("/images/taskbar.png"));
+                    assertEquals(icon.getWidth(), icon.getHeight());
+                    assertEquals(0, icon.getPixelReader().getArgb(0, 0) >>> 24);
+                    int center = (int) icon.getWidth() / 2;
+                    assertTrue(icon.getPixelReader().getColor(center, center).getOpacity() > .95);
+                }
+                assertTrue(stage.getTitle().contains("Acesso"));
+                var mark=find("logo",javafx.scene.image.ImageView.class);
+                assertFalse(mark.getImage().isError());
+                assertTrue(mark.getImage().getUrl().endsWith("brand-full.png"));
+                assertEquals("Padaria 3 Irmãos",mark.getAccessibleText());
+                assertNull(stage.getScene().lookup(".login-brand-title"));
+                if (Boolean.getBoolean("javafx.enablePreview") && Platform.isSupported(javafx.application.ConditionalFeature.EXTENDED_WINDOW)) {
+                    assertNotNull(stage.getScene().lookup(".window-bar"));
+                    assertEquals("Acesso",((Label)stage.getScene().lookup(".window-section")).getText());
+                }
+                return null;
+            });
             String secret=UUID.randomUUID().toString();
             fx(()->{
                 stage.setIconified(false);
-                stage.setWidth(760);stage.setHeight(540);
+                stage.setWidth(480);stage.setHeight(720);
                 stage.toFront();
                 return null;
             });
+            checkLayout("brand", "form", true);
+            resize(760, 540);
+            checkLayout("brand", "form", false);
             fx(()->{
                 find("passwordField",PasswordField.class).setText(secret);
                 find("showPassword",Button.class).fire();
@@ -99,14 +149,13 @@ class DesktopTest {
                 return null;
             });
             ready("menu");
-            fx(()->{
-                var scroll=find("viewport",ScrollPane.class);
-                System.out.println("Dashboard: "+scroll.getContent().lookup("#quickPos")+"; minimizado="+stage.isIconified());
-                return null;
-            });
             ready("quickPos");
+            assertTrue(fx(() -> find("topBar", Node.class).isVisible()));
+            assertFalse(fx(() -> find("sidebar", Node.class).isVisible()));
+            assertTrue(fx(()->stage.getTitle().contains("Visão geral")));
             assertEquals(10,(int)fx(()->find("menu",MenuButton.class).getItems().size()));
             visit("products","productTable");
+            assertTrue(fx(()->stage.getTitle().contains("Produtos")));
             submitDialog("newProductButton",pane->{
                 var fields=pane.lookupAll(".text-field").stream().map(TextField.class::cast).toList();
                 fields.get(0).setText("P001");
@@ -124,6 +173,13 @@ class DesktopTest {
                 find("payment",ComboBox.class).getSelectionModel().selectFirst();
                 return null;
             });
+            resize(480, 720);
+            checkLayout("resultsList", "cartTable", true);
+            assertFalse(fx(() -> find("finishButton", Button.class).isTextTruncated()));
+            resize(760, 540);
+            checkLayout("resultsList", "cartTable", false);
+            assertEquals(1, (int) fx(() -> find("cartTable", TableView.class).getItems().size()));
+            assertNotNull(fx(() -> find("payment", ComboBox.class).getValue()));
             submitDialog("finishButton",pane->{});
             assertTrue(fx(()->find("feedbackLabel",Label.class).getText().startsWith("Venda #")));
             visit("sales","salesTable");
@@ -132,6 +188,9 @@ class DesktopTest {
             visit("customers","people");
             visit("suppliers","receive");
             visit("reports","reportType");
+            resize(480, 420);
+            await("aviso do relatório", 5, () -> !find("feedbackLabel", Label.class).isTextTruncated());
+            resize(760, 540);
             fx(()->{find("previewButton",Button.class).fire();return null;});
             await("prévia das vendas",20,()->find("table",TableView.class).getItems().size()==1);
             fx(()->{find("viewButton",Button.class).fire();return null;});

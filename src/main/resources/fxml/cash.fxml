@@ -10,19 +10,19 @@
         </VBox>
         <Label fx:id="state" text="Consultando" styleClass="demo-badge"/><Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
     </HBox>
-    <HBox spacing="12">
-        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+    <GridPane fx:id="metrics" hgap="12" vgap="10">
+        <VBox styleClass="metric-card" GridPane.columnIndex="0">
             <Label text="ABERTURA" styleClass="metric-label"/><Label fx:id="initial" text="—" styleClass="metric-value"/>
         </VBox>
-        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+        <VBox styleClass="metric-card, metric-feature" GridPane.columnIndex="1">
             <Label text="GAVETA ESPERADA" styleClass="metric-label"/><Label fx:id="expected" text="—" styleClass="metric-value"/>
         </VBox>
-        <VBox styleClass="metric-card" HBox.hgrow="ALWAYS">
+        <VBox styleClass="metric-card" GridPane.columnIndex="2">
             <Label text="PIX E CRÉDITO" styleClass="metric-label"/><Label fx:id="electronic" text="—" styleClass="metric-value"/>
         </VBox>
-    </HBox>
+    </GridPane>
     <VBox spacing="6" styleClass="panel" VBox.vgrow="ALWAYS">
-        <Label fx:id="owner" text="Resumo do turno" styleClass="section-title"/>
+        <Label fx:id="owner" wrapText="true" text="Resumo do turno" styleClass="section-title"/>
         <HBox styleClass="summary-row"><Label text="Dinheiro líquido das vendas"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="cash" text="—"/></HBox>
         <HBox styleClass="summary-row"><Label text="Pix"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="pix" text="—"/></HBox>
         <HBox styleClass="summary-row"><Label text="Cartão de crédito"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="credit" text="—"/></HBox>

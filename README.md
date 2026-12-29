@@ -12,6 +12,8 @@ Aplicação desktop de gestão interna. Java 25, JavaFX 25.0.2, FXML, PostgreSQL
 
 O banco começa com categorias, formas de pagamento, permissões e o terminal CAIXA01. Não há estoque, contas, compradores ou vendas de demonstração. Não reutilize credenciais do protótipo.
 
+O comando `mvn javafx:run` habilita a barra de título personalizada do JavaFX 25. Para executar a classe `App` diretamente no IntelliJ com a mesma barra, inclua `-Djavafx.enablePreview=true` nas opções da JVM. Sem a opção ou em plataformas incompatíveis, a janela usa a barra padrão do sistema.
+
 ## Como registrar a primeira venda
 
 - Em **Produtos → Novo produto**, cadastre código, nome, unidade, categoria e preço. Informe saldo inicial, registre uma produção no estoque ou receba mercadoria em Fornecedores. Se não houver preço ou saldo controlado suficiente, o PDV impedirá a venda.

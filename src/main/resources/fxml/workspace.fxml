@@ -1,62 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.layout.*?>
 <BorderPane fx:id="workspace" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="br.com.padaria3irmaos.controller.WorkspaceController" styleClass="app-root">
     <top>
-        <HBox fx:id="topBar" alignment="CENTER_LEFT" spacing="14" styleClass="top-bar" visible="false" managed="false">
+        <HBox fx:id="topBar" alignment="CENTER_LEFT" spacing="10" styleClass="top-bar" visible="false" managed="false">
             <MenuButton fx:id="menu" text="Menu" styleClass="secondary-button"/>
-            <Label text="Padaria 3 Irmãos" styleClass="brand-name"/>
+            <ImageView fx:id="compactLogo" fitWidth="40" accessibleText="Padaria 3 Irmãos" preserveRatio="true" smooth="true"><image><Image url="@../images/brand-full.png"/></image></ImageView>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="compactUser" onAction="#changePassword" styleClass="logout-button" accessibleText="Alterar minha senha"/>
+            <Button fx:id="compactUser" minWidth="0" onAction="#changePassword" styleClass="logout-button" accessibleText="Alterar minha senha"/>
             <Button text="Sair" onAction="#signOut" styleClass="logout-button"/>
         </HBox>
     </top>
     <left>
-        <VBox fx:id="sidebar" prefWidth="232" spacing="10" styleClass="sidebar">
-            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="brand-lockup">
-                <StackPane styleClass="crest" minWidth="68" minHeight="68">
-                    <ImageView fx:id="logo" fitWidth="64" preserveRatio="true" smooth="true"><image><Image url="@../images/brand.png"/></image></ImageView>
-                </StackPane>
-                <VBox spacing="2"><Label text="Padaria" styleClass="brand-name"/><Label text="3 IRMÃOS" styleClass="brand-caption"/></VBox>
-            </HBox>
+        <VBox fx:id="sidebar" styleClass="sidebar">
+            <StackPane styleClass="brand-lockup">
+                <ImageView fx:id="logo" accessibleText="Padaria 3 Irmãos" fitWidth="122" preserveRatio="true" smooth="true">
+                    <image><Image url="@../images/brand-full.png"/></image>
+                </ImageView>
+            </StackPane>
             <Separator styleClass="sidebar-separator"/>
-            <VBox fx:id="navigation" spacing="4" VBox.vgrow="ALWAYS">
+            <VBox fx:id="navigation" VBox.vgrow="ALWAYS">
                 <Label text="MENU PRINCIPAL" styleClass="nav-heading"/>
                 <Button fx:id="dashboardNav" userData="dashboard" text="Visão geral" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="⌂" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M3 10 L12 3 L21 10 M5 9 V21 H10 V14 H14 V21 H19 V9"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="posNav" userData="pos" text="Frente de caixa" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="▣" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M3 4 H6 L9 16 H19 L22 8 H7 M11 20 A1 1 0 1 1 9 20 A1 1 0 1 1 11 20 M20 20 A1 1 0 1 1 18 20 A1 1 0 1 1 20 20"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="productsNav" userData="products" text="Produtos" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="▤" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M3 4 H12 L21 13 L13 21 L3 11 Z M9 8 A1 1 0 1 1 7 8 A1 1 0 1 1 9 8"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="stockNav" userData="stock" text="Estoque" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="◫" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M3 7 L12 2 L21 7 V17 L12 22 L3 17 Z M3 7 L12 12 L21 7 M12 12 V22 M7 5 L16 10"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="customersNav" userData="customers" text="Clientes" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="♧" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M13 8 A4 4 0 1 1 5 8 A4 4 0 1 1 13 8 M2 21 V19 Q2 15 9 15 Q16 15 16 19 V21 M16 5 C21 5 21 12 16 12 M18 16 Q22 17 22 21"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="suppliersNav" userData="suppliers" text="Fornecedores" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="⇄" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M3 17 H2 V5 H15 V17 H9 M15 9 H19 L22 13 V17 H21 M15 17 H16 M9 18 A2.5 2.5 0 1 1 4 18 A2.5 2.5 0 1 1 9 18 M21 18 A2.5 2.5 0 1 1 16 18 A2.5 2.5 0 1 1 21 18"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="salesNav" userData="sales" text="Vendas" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="▧" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M5 3 L8 5 L12 3 L16 5 L19 3 V21 L16 19 L12 21 L8 19 L5 21 Z M9 9 H15 M9 14 H15"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="cashNav" userData="cash" text="Caixa" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="\$" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M3 5 H21 V19 H3 Z M3 9 H21 M7 15 H11 M17 15 H18"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="reportsNav" userData="reports" text="Relatórios" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="▥" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M3 3 V21 H22 M8 17 V12 M13 17 V5 M18 17 V9"/></StackPane></graphic>
                 </Button>
                 <Button fx:id="usersNav" userData="users" text="Usuários" styleClass="nav-button" maxWidth="Infinity" graphicTextGap="12">
-                    <graphic><Label text="♙" alignment="CENTER" minWidth="20" prefWidth="20" styleClass="nav-icon"/></graphic>
+                    <graphic><StackPane minWidth="22" prefWidth="22"><SVGPath styleClass="nav-icon" content="M16 8 A4 4 0 1 1 8 8 A4 4 0 1 1 16 8 M4 21 C4 13 20 13 20 21"/></StackPane></graphic>
                 </Button>
             </VBox>
             <VBox spacing="3" styleClass="profile-card">
-                <Label fx:id="userLabel" styleClass="profile-name"/>
+                <Label fx:id="userLabel" maxWidth="Infinity" minWidth="0" styleClass="profile-name"/>
                 <Label fx:id="roleLabel" styleClass="profile-role"/>
                 <HBox alignment="CENTER_LEFT">
                     <Button text="Minha senha" onAction="#changePassword" styleClass="logout-button"/>
@@ -67,8 +67,8 @@
         </VBox>
     </left>
     <center>
-        <ScrollPane fx:id="viewport" fitToWidth="true" fitToHeight="true" styleClass="page-scroll">
-            <StackPane fx:id="contentHost" alignment="TOP_LEFT" minWidth="688" styleClass="content-host"/>
+        <ScrollPane fx:id="viewport" minWidth="0" minHeight="0" fitToWidth="true" fitToHeight="true" styleClass="page-scroll">
+            <StackPane fx:id="contentHost" alignment="TOP_CENTER" minWidth="0" styleClass="content-host"/>
         </ScrollPane>
     </center>
 </BorderPane>

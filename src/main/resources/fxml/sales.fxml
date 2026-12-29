@@ -10,13 +10,17 @@
         </VBox>
         <Button text="Atualizar" onAction="#reload" styleClass="secondary-button"/>
     </HBox>
-    <FlowPane hgap="10" vgap="8" styleClass="toolbar">
+    <FlowPane hgap="10" vgap="8" rowValignment="CENTER" styleClass="toolbar">
         <TextField fx:id="query" prefWidth="208" promptText="Número, operador ou cliente" onAction="#reload"/>
-        <DatePicker fx:id="from" promptText="Data inicial" editable="false"/>
-        <DatePicker fx:id="to" promptText="Data final" editable="false"/>
-        <ComboBox fx:id="state" prefWidth="175"/>
-        <Button text="Filtrar" onAction="#reload" styleClass="secondary-button"/>
-        <Button text="Limpar" onAction="#clear" styleClass="secondary-button"/>
+        <HBox spacing="10">
+            <DatePicker fx:id="from" promptText="Data inicial" editable="false"/>
+            <DatePicker fx:id="to" promptText="Data final" editable="false"/>
+        </HBox>
+        <ComboBox fx:id="state" prefWidth="207"/>
+        <HBox spacing="10">
+            <Button text="Filtrar" onAction="#reload" styleClass="secondary-button"/>
+            <Button text="Limpar" onAction="#clear" styleClass="secondary-button"/>
+        </HBox>
     </FlowPane>
     <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
         <TableView fx:id="salesTable" styleClass="data-table" minHeight="130" VBox.vgrow="ALWAYS"/>

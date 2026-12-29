@@ -1,44 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.padaria3irmaos.controller.LoginController" styleClass="login-root">
-    <GridPane styleClass="login-card" maxWidth="1120" maxHeight="740">
-        <columnConstraints>
-            <ColumnConstraints percentWidth="52"/>
-            <ColumnConstraints percentWidth="48"/>
-        </columnConstraints>
-        <rowConstraints><RowConstraints percentHeight="100"/></rowConstraints>
-        <VBox fx:id="brand" alignment="CENTER" spacing="22" styleClass="login-brand">
-            <ImageView fx:id="logo" preserveRatio="true" smooth="true"><image><Image url="@../images/brand.png"/></image></ImageView>
-            <VBox alignment="CENTER" spacing="8"><Label text="PADARIA 3 IRMÃOS" styleClass="login-brand-title"/><Label text="Vendas, estoque e caixa" styleClass="login-brand-subtitle"/></VBox>
+<?import javafx.scene.shape.SVGPath?>
+<ScrollPane fx:id="viewport" fitToWidth="true" fitToHeight="true" styleClass="login-scroll" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="br.com.padaria3irmaos.controller.LoginController">
+    <GridPane fx:id="layout" minWidth="0" styleClass="login-root">
 
+        <VBox fx:id="brand" alignment="CENTER" spacing="22" minWidth="0" minHeight="0" styleClass="login-brand">
+            <ImageView fx:id="logo" accessibleText="Padaria 3 Irmãos" preserveRatio="true" smooth="true">
+                <image><Image url="@../images/brand-full.png"/></image>
+            </ImageView>
+            <HBox fx:id="tagline" alignment="CENTER" spacing="14">
+                <Region styleClass="brand-rule"/>
+                <Label text="Vendas, estoque e caixa" styleClass="login-brand-subtitle"/>
+                <Region styleClass="brand-rule"/>
+            </HBox>
         </VBox>
-        <StackPane GridPane.columnIndex="1" styleClass="login-form">
-        <VBox alignment="CENTER_LEFT" spacing="11" maxWidth="400">
-            <VBox spacing="8"><Label fx:id="title" text="Acesso ao sistema" styleClass="page-title"/><Label fx:id="subtitle" text="Entre com sua conta para continuar." styleClass="secondary-text"/></VBox>
-            <VBox spacing="8"><Label text="Usuário" styleClass="field-label"/><TextField fx:id="usernameField" promptText="Digite seu usuário" accessibleText="Usuário"/></VBox>
-            <VBox spacing="8">
-                <Label text="Senha" styleClass="field-label"/>
-                <StackPane alignment="CENTER_RIGHT" styleClass="password-box">
-                    <PasswordField fx:id="passwordField" promptText="Digite sua senha" onAction="#signIn" accessibleText="Senha"/>
-                    <TextField fx:id="visiblePassword" visible="false" promptText="Digite sua senha" onAction="#signIn" accessibleText="Senha visível"/>
-                    <Button fx:id="showPassword" text="Mostrar" accessibleText="Mostrar senha" onAction="#togglePassword" styleClass="reveal-button"/>
-                </StackPane>
-            </VBox>
-            <VBox fx:id="confirmBox" spacing="6" managed="false" visible="false">
-                <Label text="Confirme sua senha" styleClass="field-label"/>
-                <PasswordField fx:id="confirmation" accessibleText="Confirmar senha" onAction="#signIn"/>
-            </VBox>
-            <VBox spacing="6">
-                <Button fx:id="submit" text="Entrar" onAction="#signIn" maxWidth="Infinity" styleClass="primary-button"/>
-                <Label fx:id="errorLabel" minHeight="18" maxWidth="Infinity" wrapText="true" styleClass="error-text"/>
-            </VBox>
 
-            <Label fx:id="footer" text="Iniciando o banco de dados…" wrapText="true" styleClass="secondary-text"/>
-        </VBox>
+        <StackPane fx:id="form" GridPane.columnIndex="1" GridPane.vgrow="ALWAYS" minHeight="-Infinity" styleClass="login-form">
+            <VBox alignment="CENTER_LEFT" maxWidth="416" styleClass="login-fields">
+                <VBox spacing="7" styleClass="login-heading">
+                    <Label fx:id="title" text="Acesso ao sistema" styleClass="page-title"/>
+                    <Label fx:id="subtitle" text="Entre com sua conta para continuar." wrapText="true" styleClass="secondary-text"/>
+                </VBox>
+                <VBox spacing="7">
+                    <Label text="Usuário" styleClass="field-label"/>
+                    <StackPane alignment="CENTER_LEFT">
+                        <TextField fx:id="usernameField" promptText="Digite seu usuário" accessibleText="Usuário"/>
+                        <SVGPath styleClass="field-icon" mouseTransparent="true"
+                             content="M8 1 A3.5 3.5 0 1 1 8 8 A3.5 3.5 0 1 1 8 1 M1 17 C1 10 15 10 15 17"/>
+                    </StackPane>
+                </VBox>
+                <VBox spacing="7">
+                    <Label text="Senha" styleClass="field-label"/>
+                    <StackPane alignment="CENTER_LEFT" styleClass="password-box">
+                        <PasswordField fx:id="passwordField" promptText="Digite sua senha" onAction="#signIn" accessibleText="Senha"/>
+                        <TextField fx:id="visiblePassword" visible="false" promptText="Digite sua senha" onAction="#signIn" accessibleText="Senha visível"/>
+                        <SVGPath styleClass="field-icon" mouseTransparent="true"
+                             content="M4 8 V5 A4 4 0 0 1 12 5 V8 M3 8 H13 Q15 8 15 10 V16 Q15 18 13 18 H3 Q1 18 1 16 V10 Q1 8 3 8 Z M8 12 V14"/>
+                        <Button fx:id="showPassword" StackPane.alignment="CENTER_RIGHT" text="Mostrar" accessibleText="Mostrar senha"
+                            onAction="#togglePassword" styleClass="reveal-button"/>
+                    </StackPane>
+                </VBox>
+                <VBox fx:id="confirmBox" spacing="7" managed="false" visible="false">
+                    <Label text="Confirme sua senha" styleClass="field-label"/>
+                    <StackPane alignment="CENTER_LEFT">
+                        <PasswordField fx:id="confirmation" promptText="Repita sua senha" accessibleText="Confirmar senha" onAction="#signIn"/>
+                        <SVGPath styleClass="field-icon" mouseTransparent="true"
+                             content="M4 8 V5 A4 4 0 0 1 12 5 V8 M3 8 H13 Q15 8 15 10 V16 Q15 18 13 18 H3 Q1 18 1 16 V10 Q1 8 3 8 Z M5 13 L7 15 L11 11"/>
+                    </StackPane>
+                </VBox>
+                <VBox spacing="6">
+                    <Button fx:id="submit" text="Entrar" onAction="#signIn" maxWidth="Infinity" styleClass="primary-button"/>
+                    <Label fx:id="errorLabel" minHeight="18" maxWidth="Infinity" wrapText="true" styleClass="error-text"/>
+                    <Label fx:id="footer" text="Iniciando o banco de dados…" maxWidth="Infinity" wrapText="true" styleClass="login-note"/>
+                </VBox>
+            </VBox>
         </StackPane>
     </GridPane>
-</StackPane>
+</ScrollPane>

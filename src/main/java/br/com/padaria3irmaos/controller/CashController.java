@@ -3,15 +3,18 @@ package br.com.padaria3irmaos.controller;
 import br.com.padaria3irmaos.App;
 import br.com.padaria3irmaos.service.CashService.Shift;
 import javafx.fxml.FXML;
+import javafx.scene.layout.GridPane;
 import javafx.scene.control.*;
 import java.util.List;
 import static br.com.padaria3irmaos.model.Values.*;
 
 public final class CashController {
     @FXML private Label initial,expected,electronic,owner,cash,pix,credit,supply,withdraw,state,feedbackLabel;
+    @FXML private GridPane metrics;
     @FXML private Button open,close,movement;
     private Shift shift;
     @FXML private void initialize() {
+        Ui.metrics(metrics);
         Ui.admin(movement);
         open.setDisable(true);close.setDisable(true);movement.setDisable(true);
         reload();

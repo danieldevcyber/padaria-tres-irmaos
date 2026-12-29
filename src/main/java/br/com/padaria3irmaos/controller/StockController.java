@@ -4,6 +4,7 @@ import br.com.padaria3irmaos.App;
 import br.com.padaria3irmaos.model.Item;
 import br.com.padaria3irmaos.service.CatalogService.Movement;
 import javafx.fxml.FXML;
+import javafx.scene.layout.GridPane;
 import javafx.scene.control.*;
 import java.util.List;
 import static br.com.padaria3irmaos.model.Values.*;
@@ -11,12 +12,14 @@ import static br.com.padaria3irmaos.model.DomainException.require;
 
 public final class StockController {
     @FXML private TableView<Item> stockTable;
+    @FXML private GridPane metrics;
     @FXML private Button movementButton;
     @FXML private Label feedbackLabel,count,low;
     @FXML private TextField filter;
     @FXML private CheckBox onlyLow;
     private List<Item> items=List.of();
     @FXML private void initialize() {
+        Ui.metrics(metrics);
         Ui.admin(movementButton);
         Ui.selected(stockTable,movementButton);
         Ui.column(stockTable,"Produto",210,Item::name);

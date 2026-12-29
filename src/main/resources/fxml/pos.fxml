@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import br.com.padaria3irmaos.controller.ResponsivePair?>
 <VBox xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="br.com.padaria3irmaos.controller.PosController" spacing="12" styleClass="page-root">
-        <HBox alignment="CENTER_LEFT" spacing="10">
-            <Label text="Frente de caixa" styleClass="page-title"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="shiftLabel" text="Consultando caixa" styleClass="secondary-text"/>
-            <Button text="Atualizar" onAction="#refresh" styleClass="secondary-button"/>
-            <Button fx:id="customerButton" text="Cliente" onAction="#customer" styleClass="secondary-button"/>
-        </HBox>
-        <HBox spacing="14" VBox.vgrow="ALWAYS">
-            <VBox spacing="10" prefWidth="310" minWidth="225" styleClass="panel">
+        <ResponsivePair breakpoint="590">
+            <Label GridPane.hgrow="ALWAYS" text="Frente de caixa" styleClass="page-title"/>
+            <HBox GridPane.columnIndex="1" GridPane.halignment="RIGHT" maxWidth="-Infinity" minWidth="-Infinity" alignment="CENTER_RIGHT" spacing="8">
+                <Label fx:id="shiftLabel" maxWidth="208" text="Consultando caixa" styleClass="secondary-text"/>
+                <Button text="Atualizar" onAction="#refresh" styleClass="secondary-button"/>
+                <Button fx:id="customerButton" text="Cliente" onAction="#customer" styleClass="secondary-button"/>
+            </HBox>
+        </ResponsivePair>
+        <ResponsivePair breakpoint="664" VBox.vgrow="ALWAYS" styleClass="checkout">
+            <VBox spacing="10" styleClass="panel, product-picker">
                 <Label text="Produtos" styleClass="section-title"/>
                 <TextField fx:id="searchField" promptText="Nome ou código (Ctrl+F)" accessibleText="Buscar produto" onAction="#addSelected"/>
                 <ListView fx:id="resultsList" minHeight="80" VBox.vgrow="ALWAYS" styleClass="product-results">
@@ -19,29 +21,29 @@
                 </ListView>
                 <Button fx:id="addButton" text="Adicionar ao carrinho" maxWidth="Infinity" onAction="#addSelected" styleClass="secondary-button"/>
             </VBox>
-            <VBox spacing="10" styleClass="panel" minWidth="420" HBox.hgrow="ALWAYS">
-                <HBox alignment="CENTER_LEFT">
-                    <Label fx:id="cartTitle" text="Venda atual" styleClass="section-title"/>
+            <VBox spacing="10" styleClass="panel, cart" minWidth="0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label fx:id="cartTitle" minWidth="0" text="Venda atual" styleClass="section-title"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Button fx:id="quantityButton" text="Qtd." onAction="#editQuantity" styleClass="secondary-button"/>
                     <Button fx:id="removeButton" text="Remover item" onAction="#removeSelected" styleClass="secondary-button"/>
                 </HBox>
-                <TableView fx:id="cartTable" minHeight="90" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <TableView fx:id="cartTable" minHeight="110" VBox.vgrow="ALWAYS" styleClass="data-table">
                     <placeholder><Label text="Adicione produtos para começar."/></placeholder>
                 </TableView>
-                <Label fx:id="feedbackLabel" wrapText="true" styleClass="secondary-text"/>
+                <Label fx:id="feedbackLabel" minHeight="-Infinity" wrapText="true" styleClass="secondary-text"/>
                 <VBox spacing="8" styleClass="total-panel">
                     <HBox alignment="CENTER_LEFT">
-                        <Label text="Total da venda" styleClass="total-caption"/>
+                        <Label text="Total da venda" wrapText="true" styleClass="total-caption"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="totalLabel" styleClass="total-value"/>
+                        <Label fx:id="totalLabel" minWidth="-Infinity" styleClass="total-value"/>
                     </HBox>
                     <Label text="Forma de pagamento" styleClass="field-label"/>
                     <HBox spacing="10" alignment="CENTER_LEFT">
-                        <ComboBox fx:id="payment" promptText="Selecione" accessibleText="Forma de pagamento" minWidth="175" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-                        <Button fx:id="finishButton" text="Concluir venda" onAction="#finishSale" styleClass="primary-button"/>
+                        <ComboBox fx:id="payment" promptText="Selecione" accessibleText="Forma de pagamento" minWidth="120" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="finishButton" minWidth="-Infinity" text="Concluir venda" onAction="#finishSale" styleClass="primary-button"/>
                     </HBox>
                 </VBox>
             </VBox>
-        </HBox>
+        </ResponsivePair>
     </VBox>
